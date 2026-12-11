@@ -1,6 +1,13 @@
 <script setup lang="ts">
-import { computed, ref, type HTMLAttributes, type Ref } from "vue"
+import { computed, ref, shallowRef, watch, type HTMLAttributes, type Ref } from "vue"
 import { useVModel } from "@vueuse/core"
+import {
+  getLocalTimeZone,
+  Time,
+  toCalendarDate,
+  toCalendarDateTime,
+  toTime,
+} from "@internationalized/date"
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import {
   type DateValue,
@@ -13,6 +20,8 @@ import {
 import { cn } from "@/lib/utils"
 import { Calendar } from "@/components/atoms/date-time/calendar"
 import type { CalendarColor } from "@/components/atoms/date-time/colors"
+import PrimaryButton from "@/components/atoms/buttons/PrimaryButton.vue"
+import TimeField from "../time-picker/TimeField.vue"
 
 const props = withDefaults(
   defineProps<{
@@ -29,11 +38,19 @@ const props = withDefaults(
     maxValue?: DateValue
     isDateDisabled?: (date: DateValue) => boolean
     isDateUnavailable?: (date: DateValue) => boolean
+    withTime?: boolean
+    hourCycle?: 12 | 24
+    timeLabel?: string
+    doneLabel?: string
+    invalidTimeMessage?: string
   }>(),
   {
     state: "default",
     color: "black",
     locale: "en-US",
+    timeLabel: "Time",
+    doneLabel: "Done",
+    invalidTimeMessage: "Select a valid time.",
   },
 )
 
@@ -48,13 +65,72 @@ const modelValue = useVModel(props, "modelValue", emits, {
 
 const open = ref(false)
 
-const formattedValue = computed(() =>
-  modelValue.value
-    ? useDateFormatter(props.locale).selectedDate(modelValue.value, false)
-    : undefined,
+const formattedValue = computed(() => {
+  if (!modelValue.value) return undefined
+
+  const formatter = useDateFormatter(props.locale)
+  if (!props.withTime) return formatter.selectedDate(modelValue.value, false)
+
+  return formatter.custom(modelValue.value.toDate(getLocalTimeZone()), {
+    dateStyle: "long",
+    timeStyle: "short",
+    hourCycle: props.hourCycle && (props.hourCycle === 12 ? "h12" : "h23"),
+  })
+})
+
+const date = shallowRef<DateValue>()
+const time = shallowRef<Time>()
+
+watch(open, (isOpen) => {
+  if (!isOpen || !props.withTime) return
+
+  const value = modelValue.value
+  date.value = value && toCalendarDate(value)
+  time.value = value && "hour" in value ? toTime(value) : new Time(0, 0)
+})
+
+const dateTime = computed(() =>
+  date.value && time.value ? toCalendarDateTime(date.value, time.value) : undefined,
 )
 
+const isTimeInvalid = computed(() => {
+  if (!dateTime.value) return false
+
+  const { minValue, maxValue } = props
+
+  return (
+    (!!minValue &&
+      "hour" in minValue &&
+      dateTime.value.compare(toCalendarDateTime(minValue)) < 0) ||
+    (!!maxValue && "hour" in maxValue && dateTime.value.compare(toCalendarDateTime(maxValue)) > 0)
+  )
+})
+
+// The calendar compares whole days, a bound with a time would disable its own day.
+const calendarMinValue = computed(() =>
+  props.withTime && props.minValue ? toCalendarDate(props.minValue) : props.minValue,
+)
+const calendarMaxValue = computed(() =>
+  props.withTime && props.maxValue ? toCalendarDate(props.maxValue) : props.maxValue,
+)
+
+const applyDateTime = () => {
+  if (dateTime.value && !isTimeInvalid.value) modelValue.value = dateTime.value
+}
+
+const onTime = (value: Time | undefined) => {
+  time.value = value
+  applyDateTime()
+}
+
 const onSelect = (value: DateValue | undefined) => {
+  if (props.withTime) {
+    date.value = value
+    if (value) applyDateTime()
+    else modelValue.value = undefined
+    return
+  }
+
   modelValue.value = value
   open.value = false
 }
@@ -85,7 +161,7 @@ const iconMap = {
         :disabled="props.disabled || props.readonly"
         :class="
           cn(
-            'relative flex h-10.5 w-full cursor-pointer items-center gap-2 rounded-md border bg-white px-4 py-3 text-left text-sm shadow-xs transition-[color,border-radius] duration-150 outline-none hover:rounded-none focus-visible:rounded-none data-[state=open]:rounded-none',
+            'bg-white-primary relative flex h-10.5 w-full cursor-pointer items-center gap-2 rounded-md border px-4 py-3 text-left text-sm shadow-xs transition-[color,border-radius] duration-150 outline-none hover:rounded-none focus-visible:rounded-none data-[state=open]:rounded-none',
             !props.disabled && stateClasses[props.state],
             props.disabled &&
               'bg-white-tertiary border-black-quaternary text-black-quinternary cursor-not-allowed',
@@ -125,18 +201,58 @@ const iconMap = {
           :side-offset="4"
           class="data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 z-50 outline-hidden"
         >
-          <Calendar
-            :model-value="modelValue"
-            :color="props.color"
-            :locale="props.locale"
-            :min-value="props.minValue"
-            :max-value="props.maxValue"
-            :is-date-disabled="props.isDateDisabled"
-            :is-date-unavailable="props.isDateUnavailable"
-            initial-focus
-            class="bg-white-primary rounded-xl shadow-[1px_2px_2px_rgba(61,61,59,0.1)]"
-            @update:model-value="onSelect"
-          />
+          <div
+            class="bg-white-primary border-black-quaternary rounded-xl border shadow-[1px_2px_2px_rgba(61,61,59,0.1)]"
+          >
+            <Calendar
+              :model-value="props.withTime ? date : modelValue"
+              :color="props.color"
+              :locale="props.locale"
+              :min-value="calendarMinValue"
+              :max-value="calendarMaxValue"
+              :is-date-disabled="props.isDateDisabled"
+              :is-date-unavailable="props.isDateUnavailable"
+              initial-focus
+              class="border-0"
+              @update:model-value="onSelect"
+            />
+
+            <div
+              v-if="props.withTime"
+              class="border-black-quaternary flex flex-col gap-3 border-t p-3"
+            >
+              <div class="flex flex-wrap items-end gap-3">
+                <div class="flex flex-col gap-1">
+                  <p class="text-sm font-bold">{{ props.timeLabel }}</p>
+                  <TimeField
+                    :model-value="time"
+                    :aria-label="props.timeLabel"
+                    :locale="props.locale"
+                    :hour-cycle="props.hourCycle"
+                    :class="
+                      cn(
+                        'bg-white-primary border-black-quinternary focus-within:border-black-primary h-9 rounded-md border px-3',
+                        isTimeInvalid && 'border-error-primary focus-within:border-error-primary',
+                      )
+                    "
+                    @update:model-value="onTime"
+                  />
+                </div>
+                <PrimaryButton
+                  size="sm"
+                  class="ml-auto"
+                  :disabled="!dateTime || isTimeInvalid"
+                  @click="open = false"
+                >
+                  {{ props.doneLabel }}
+                </PrimaryButton>
+              </div>
+
+              <p v-if="isTimeInvalid" role="alert" class="text-error-primary text-sm">
+                {{ props.invalidTimeMessage }}
+              </p>
+            </div>
+          </div>
         </PopoverContent>
       </PopoverPortal>
     </PopoverRoot>

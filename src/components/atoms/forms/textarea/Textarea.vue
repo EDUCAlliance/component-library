@@ -50,7 +50,7 @@ const iconMap = {
     <div
       :class="
         cn(
-          'relative flex w-full items-start rounded-md border bg-white shadow-xs transition-[color,border-radius] duration-150 focus-within:rounded-none hover:rounded-none',
+          'bg-white-primary relative flex w-full items-start rounded-md border shadow-xs transition-[color,border-radius] duration-150 focus-within:rounded-none hover:rounded-none',
           !props.disabled && stateClasses[props.state || 'default'],
           props.disabled && 'bg-white-tertiary border-black-quaternary pointer-events-none',
           props.readonly && 'bg-white-quaternary',

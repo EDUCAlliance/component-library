@@ -40,6 +40,7 @@ Custom made for this library.
 
 - Supports prefix/suffix slots, label, helper, and all states.
 - Optional \`clearable\` prop with a \`clear\` event.
+- Exposes \`clear()\` on the template ref, so the value can be emptied from outside.
 - Fully accessible and keyboard-navigable.
 
 <div style="display: flex; gap: 8px;">

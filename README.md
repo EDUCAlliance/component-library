@@ -96,11 +96,21 @@ pnpm add @educalliance/component-library
 
 ### Import Styles
 
-Import the component styles in your main entry file:
+**If your app uses Tailwind CSS v4**, import the library into your Tailwind stylesheet:
+
+```css
+/* main.css */
+@import "tailwindcss";
+@import "@EDUCAlliance/component-library/styles/tailwind.css";
+```
+
+Do not import `dist/style.css` as well. It holds a second, already compiled set of utilities. Whichever file loads later then overrides the other, so for example `flex-col` from one file beats `sm:flex-row` from the other.
+
+**If your app does not use Tailwind**, import the compiled styles in your main entry file:
 
 ```js
 // main.ts or main.js
-import "@educalliance/component-library/dist/style.css"
+import "@EDUCAlliance/component-library/dist/style.css"
 ```
 
 ### Using Components

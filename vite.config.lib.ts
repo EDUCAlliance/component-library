@@ -30,6 +30,7 @@ export default defineConfig({
         "@fortawesome/free-solid-svg-icons",
         "@fortawesome/vue-fontawesome",
         "@headlessui/vue",
+        "@internationalized/date",
         "@vueuse/core",
         "lucide-vue-next",
         "reka-ui",

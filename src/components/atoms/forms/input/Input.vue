@@ -39,6 +39,8 @@ function clear() {
   emits("clear")
 }
 
+defineExpose({ clear })
+
 const stateClasses = {
   default: "border-black-quinternary focus-within:border-black-primary",
   error: "border-error-primary focus-within:border-error-primary text-error-quinternary",
@@ -65,7 +67,7 @@ const iconMap = {
     <div
       :class="
         cn(
-          'relative flex w-full items-center rounded-md border bg-white shadow-xs transition-[color,border-radius] duration-150 focus-within:rounded-none hover:rounded-none',
+          'bg-white-primary relative flex w-full items-center rounded-md border shadow-xs transition-[color,border-radius] duration-150 focus-within:rounded-none hover:rounded-none',
           !props.disabled && stateClasses[props.state || 'default'],
           props.disabled && 'bg-white-tertiary border-black-quaternary pointer-events-none',
           props.readonly && 'bg-white-quaternary',
@@ -93,7 +95,7 @@ const iconMap = {
         :placeholder="props.placeholder"
         :class="
           cn(
-            'placeholder:text-black-sexternary h-10.5 flex-1 border-none bg-transparent px-0 py-3 text-sm shadow-none outline-none',
+            'placeholder:text-black-sexternary h-10.5 w-full min-w-0 flex-1 border-none bg-transparent px-0 py-3 text-sm shadow-none outline-none',
             $slots.prefix ? 'pl-2' : 'pl-4',
             $slots.suffix || showClear || props.state !== 'default' ? 'pr-2' : 'pr-4',
             props.disabled && 'text-black-quinternary cursor-not-allowed',

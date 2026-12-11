@@ -129,7 +129,7 @@ const iconColorClass = computed(() => {
 })
 
 const classes = computed(() => ({
-  "border-black-quaternary bg-white-primary hover:not-checked:not-indeterminate:bg-white-tertiary outline-white-tertiary col-start-1 row-start-1 cursor-pointer disabled:cursor-not-allowed appearance-none rounded-sm border transition-[border-radius,background-color,border-color] duration-200 hover:rounded-none hover:outline-2 focus-visible:outline-none disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto":
+  "border-black-quaternary bg-white-primary hover:not-checked:not-indeterminate:bg-white-tertiary outline-white-tertiary col-start-1 row-start-1 cursor-pointer disabled:cursor-not-allowed appearance-none rounded-sm border transition-[border-radius,background-color,border-color] duration-200 hover:rounded-none hover:outline-2 focus-visible:outline-none disabled:border-black-quaternary disabled:bg-white-tertiary disabled:checked:bg-black-quinternary forced-colors:appearance-auto":
     true,
   "checked:bg-black-primary checked:border-black-primary indeterminate:border-black-primary indeterminate:bg-black-primary":
     props.color === "black",

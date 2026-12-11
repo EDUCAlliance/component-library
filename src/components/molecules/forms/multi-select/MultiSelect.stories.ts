@@ -1,5 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
 import { ref } from "vue"
+import {
+  Input,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/atoms/forms"
+import PrimaryButton from "@/components/atoms/buttons/PrimaryButton.vue"
 import MultiSelect, { type MultiSelectOption } from "./MultiSelect.vue"
 
 const FRUITS: MultiSelectOption[] = [
@@ -88,6 +97,11 @@ const options = [
       control: "text",
       description: "Placeholder text for the search input (shown when options > 5)",
     },
+    state: {
+      control: "select",
+      options: ["default", "error", "success", "warning"],
+      description: "Validation state (default, error, success, warning)",
+    },
     disabled: { control: "boolean" },
   },
 }
@@ -110,6 +124,7 @@ export const Base: Story = {
           :placeholder="args.placeholder"
           :label="args.label"
           :disabled="args.disabled"
+          :state="args.state"
         />
         <p class="text-sm text-black-tertiary">Selected: {{ selected.join(', ') || '—' }}</p>
       </div>
@@ -119,6 +134,67 @@ export const Base: Story = {
     options: FRUITS,
     placeholder: "All",
     label: "Fruit",
+    state: "default",
+  },
+}
+
+export const Error: Story = {
+  ...Base,
+  args: {
+    ...Base.args,
+    state: "error",
+  },
+}
+
+export const Success: Story = {
+  ...Base,
+  args: {
+    ...Base.args,
+    state: "success",
+  },
+}
+
+export const Warning: Story = {
+  ...Base,
+  args: {
+    ...Base.args,
+    state: "warning",
+  },
+}
+
+export const Validation: Story = {
+  render: () => ({
+    components: { MultiSelect },
+    setup() {
+      const selected = ref<string[]>([])
+      return { selected, FRUITS }
+    },
+    template: `
+      <MultiSelect
+        v-model="selected"
+        :options="FRUITS"
+        :state="selected.length ? 'success' : 'error'"
+        label="Fruit"
+        placeholder="Select at least one"
+        class="w-[240px]"
+      />
+    `,
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story: "`state` reflects form validation, here an empty selection is an error.",
+      },
+      source: {
+        code: `<MultiSelect
+  v-model="selected"
+  :options="options"
+  :state="selected.length ? 'success' : 'error'"
+  label="Fruit"
+  placeholder="Select at least one"
+/>`,
+      },
+    },
   },
 }
 
@@ -206,6 +282,94 @@ export const Preselected: Story = {
     docs: {
       description: {
         story: "Demonstrates component with pre-selected values passed via `v-model`.",
+      },
+    },
+  },
+}
+
+export const ResetFilters: Story = {
+  render: () => ({
+    components: {
+      Input,
+      Select,
+      SelectTrigger,
+      SelectContent,
+      SelectItem,
+      SelectValue,
+      MultiSelect,
+      PrimaryButton,
+    },
+    setup() {
+      const search = ref<InstanceType<typeof Input>>()
+      const language = ref<InstanceType<typeof Select>>()
+      const fruits = ref<InstanceType<typeof MultiSelect>>()
+
+      const query = ref("biology")
+      const lang = ref<string | undefined>("en")
+      const selected = ref<string[]>(["apple", "cherry"])
+
+      const reset = () => {
+        search.value?.clear()
+        language.value?.clear()
+        fruits.value?.clear()
+      }
+
+      return { search, language, fruits, query, lang, selected, reset, FRUITS }
+    },
+    template: `
+      <div class="flex w-[300px] flex-col gap-4">
+        <Input ref="search" v-model="query" placeholder="Search courses" />
+        <Select ref="language" v-model="lang">
+          <SelectTrigger class="w-full">
+            <SelectValue placeholder="Select a language" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="en">English</SelectItem>
+            <SelectItem value="cs">Czech</SelectItem>
+          </SelectContent>
+        </Select>
+        <MultiSelect ref="fruits" v-model="selected" :options="FRUITS" />
+        <PrimaryButton size="sm" @click="reset">Reset filters</PrimaryButton>
+      </div>
+    `,
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`Input`, `Select` and `MultiSelect` expose `clear()` on their template ref, so a single button can reset a whole filter.",
+      },
+      source: {
+        code: `<script setup lang="ts">
+const search = ref<InstanceType<typeof Input>>()
+const language = ref<InstanceType<typeof Select>>()
+const fruits = ref<InstanceType<typeof MultiSelect>>()
+
+const query = ref("biology")
+const lang = ref<string | undefined>("en")
+const selected = ref<string[]>(["apple", "cherry"])
+
+const reset = () => {
+  search.value?.clear()
+  language.value?.clear()
+  fruits.value?.clear()
+}
+</script>
+
+<template>
+  <Input ref="search" v-model="query" placeholder="Search courses" />
+  <Select ref="language" v-model="lang">
+    <SelectTrigger class="w-full">
+      <SelectValue placeholder="Select a language" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectItem value="en">English</SelectItem>
+      <SelectItem value="cs">Czech</SelectItem>
+    </SelectContent>
+  </Select>
+  <MultiSelect ref="fruits" v-model="selected" :options="FRUITS" />
+  <PrimaryButton size="sm" @click="reset">Reset filters</PrimaryButton>
+</template>`,
       },
     },
   },

@@ -7,9 +7,10 @@
     <div
       ref="dropZone"
       :class="[
-        'group relative flex w-full cursor-pointer items-center justify-center rounded-lg border border-dashed bg-white transition-[border-radius,border-color] duration-150 hover:rounded-none',
+        'group relative flex w-full cursor-pointer items-center justify-center rounded-lg border border-dashed transition-[border-radius,border-color] duration-150 hover:rounded-none',
         {
           'border-black-quaternary': !isDragOver && state === 'default',
+          'bg-white-primary': !isDragOver,
           'border-green-primary bg-green-secondary/25': isDragOver,
           'border-error-primary border-solid': state === 'error',
           'border-success-primary border-solid': state === 'success',
