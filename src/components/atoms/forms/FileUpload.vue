@@ -32,8 +32,8 @@
 
       <div class="flex flex-col items-center px-4 py-8">
         <!-- Upload Icon -->
-        <font-awesome-icon
-          :icon="['fas', 'cloud-arrow-up']"
+        <Icon
+          name="cloud-arrow-up"
           :class="[
             'mb-3 text-4xl',
             {
@@ -72,10 +72,7 @@
         class="border-black-quaternary bg-white-secondary flex items-center justify-between rounded-md border p-3"
       >
         <div class="flex items-center gap-3">
-          <font-awesome-icon
-            :icon="['fas', getFileIcon(file)]"
-            class="text-black-tertiary text-lg"
-          />
+          <Icon :name="getFileIcon(file)" class="text-black-tertiary text-lg" />
           <div class="flex flex-col">
             <span class="text-black-primary text-sm font-medium">{{ file.name }}</span>
             <span class="text-black-tertiary text-sm">{{ formatFileSize(file.size) }}</span>
@@ -85,7 +82,7 @@
           @click="removeFile(index)"
           class="text-black-tertiary hover:text-error-primary transition-colors duration-150"
         >
-          <font-awesome-icon :icon="['fas', 'trash']" />
+          <Icon name="trash" />
         </GhostButton>
       </div>
     </div>
@@ -104,8 +101,8 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from "vue"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import { SoftButton, GhostButton } from "../buttons"
+import { Icon, type IconName } from "@/components/atoms/content/icon"
 
 interface FileUploadProps {
   modelValue?: File[]
@@ -288,14 +285,14 @@ const removeFile = (index: number) => {
   emit("update:modelValue", selectedFiles.value)
 }
 
-const getFileIcon = (file: File): string => {
+const getFileIcon = (file: File): IconName => {
   if (file.type.startsWith("image/")) return "image"
   if (file.type === "application/pdf") return "file-pdf"
   if (file.type.includes("word")) return "file-word"
   if (file.type.includes("excel") || file.type.includes("spreadsheet")) return "file-excel"
   if (file.type.includes("powerpoint") || file.type.includes("presentation"))
     return "file-powerpoint"
-  if (file.type.startsWith("text/")) return "file-text"
+  if (file.type.startsWith("text/")) return "file-lines"
   if (file.type.startsWith("video/")) return "file-video"
   if (file.type.startsWith("audio/")) return "file-audio"
   return "file"

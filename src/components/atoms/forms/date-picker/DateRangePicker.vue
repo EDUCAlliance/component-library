@@ -2,7 +2,6 @@
 import { computed, ref, shallowRef, watch, type HTMLAttributes, type Ref } from "vue"
 import { useVModel } from "@vueuse/core"
 import { Time, toCalendarDate, toCalendarDateTime, toTime } from "@internationalized/date"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import {
   type DateRange,
   type DateValue,
@@ -16,6 +15,7 @@ import { RangeCalendar } from "@/components/atoms/date-time/range-calendar"
 import type { CalendarColor } from "@/components/atoms/date-time/colors"
 import PrimaryButton from "@/components/atoms/buttons/PrimaryButton.vue"
 import TimeField from "../time-picker/TimeField.vue"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = withDefaults(
   defineProps<{
@@ -163,10 +163,10 @@ const stateClasses = {
 }
 
 const iconMap = {
-  error: ["fas", "circle-exclamation"],
-  success: ["fas", "circle-check"],
-  warning: ["fas", "triangle-exclamation"],
-}
+  error: "circle-exclamation",
+  success: "circle-check",
+  warning: "triangle-exclamation",
+} as const
 </script>
 
 <template>
@@ -191,8 +191,8 @@ const iconMap = {
         "
         :aria-invalid="props.state === 'error' ? 'true' : undefined"
       >
-        <FontAwesomeIcon
-          :icon="['fas', 'calendar-days']"
+        <Icon
+          name="calendar-days"
           :class="
             cn('text-[16px]', props.disabled ? 'text-black-quinternary' : 'text-black-primary')
           "
@@ -203,9 +203,9 @@ const iconMap = {
         </span>
 
         <!-- Status Icon -->
-        <FontAwesomeIcon
+        <Icon
           v-if="props.state !== 'default'"
-          :icon="iconMap[props.state]"
+          :name="iconMap[props.state]"
           :class="[
             'text-[16px]',
             props.state === 'error' && 'text-error-primary',

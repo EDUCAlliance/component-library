@@ -12,6 +12,7 @@ import {
 import { cn } from "@/lib/utils"
 import DialogOverlay from "./DialogOverlay.vue"
 import { dialogScrollContentSizeClasses, type DialogSize } from "./types"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = withDefaults(
   defineProps<
@@ -61,7 +62,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
         <DialogClose
           class="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 h-7 w-7 rounded-xs text-2xl opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0"
         >
-          <font-awesome-icon icon="fa-solid fa-xmark" />
+          <Icon name="xmark" />
           <span class="sr-only">Close</span>
         </DialogClose>
       </DialogContent>

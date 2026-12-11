@@ -9,6 +9,7 @@ import {
 import { SelectItem as RekaSelectItem, SelectItemText } from "reka-ui"
 import { Badge } from "@/components/atoms/feedback"
 import { Checkbox } from "@/components/atoms/forms"
+import { Icon } from "@/components/atoms/content/icon"
 
 type Option = { value: string; label: string }
 
@@ -73,7 +74,7 @@ function removeTag(value: string) {
               @mousedown.stop.prevent
               @click.stop.prevent="removeTag(val)"
             >
-              <font-awesome-icon :icon="['fas', 'xmark']" class="text-[12px]" />
+              <Icon name="xmark" class="size-3" />
             </button>
           </Badge>
         </template>

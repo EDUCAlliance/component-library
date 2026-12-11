@@ -1,19 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import ItemCard from "./ItemCard.vue"
 
 const meta = {
   title: "Atoms/DataDisplay/ItemCard",
   component: ItemCard,
   render: (args) => ({
-    components: { ItemCard, FontAwesomeIcon },
+    components: { ItemCard },
     setup() {
       return { args }
     },
     template: `
       <ItemCard v-bind="args">
         <template #icon>
-          <font-awesome-icon :icon="['fas', 'book']" />
+          <Icon name="book" />
         </template>
         {{ args.default }}
       </ItemCard>

@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
 import Textarea from "./Textarea.vue"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 
 const meta = {
   title: "Atoms/Forms/Textarea",
@@ -19,7 +18,7 @@ const meta = {
     class: { control: "text", description: "Additional classes for the textarea wrapper" },
   },
   render: (args) => ({
-    components: { Textarea, FontAwesomeIcon },
+    components: { Textarea },
     setup() {
       return { args }
     },
@@ -63,14 +62,14 @@ export const Base: Story = {
 
 export const WithPrefix: Story = {
   render: (args) => ({
-    components: { Textarea, FontAwesomeIcon },
+    components: { Textarea },
     setup() {
       return { args }
     },
     template: `
       <Textarea v-bind="args">
         <template #prefix>
-          <FontAwesomeIcon :icon="['fas', 'user']" />
+          <Icon name="user" />
         </template>
       </Textarea>
     `,
@@ -84,7 +83,7 @@ export const WithPrefix: Story = {
       source: {
         code: `<Textarea v-model="value" placeholder="With prefix">
   <template #prefix>
-    <FontAwesomeIcon :icon="['fas', 'user']" />
+    <Icon name="user" />
   </template>
 </Textarea>`,
       },
@@ -94,14 +93,14 @@ export const WithPrefix: Story = {
 
 export const WithSuffix: Story = {
   render: (args) => ({
-    components: { Textarea, FontAwesomeIcon },
+    components: { Textarea },
     setup() {
       return { args }
     },
     template: `
       <Textarea v-bind="args">
         <template #suffix>
-          <FontAwesomeIcon :icon="['fas', 'magnifying-glass']" />
+          <Icon name="magnifying-glass" />
         </template>
       </Textarea>
     `,
@@ -115,7 +114,7 @@ export const WithSuffix: Story = {
       source: {
         code: `<Textarea v-model="value" placeholder="With suffix">
   <template #suffix>
-    <FontAwesomeIcon :icon="['fas', 'magnifying-glass']" />
+    <Icon name="magnifying-glass" />
   </template>
 </Textarea>`,
       },

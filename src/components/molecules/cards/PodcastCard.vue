@@ -20,7 +20,7 @@
     </CardBody>
     <CardFooter>
       <GhostButton class="text-pink-primary" size="auto">
-        View detail <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+        View detail <Icon name="arrow-right" class="size-3" />
       </GhostButton>
     </CardFooter>
   </Card>
@@ -31,4 +31,5 @@ import { Card, CardHeader, CardBody, CardFooter, CardDivider } from "../../atoms
 import BackgroundImage from "../../atoms/content/BackgroundImage.vue"
 import { Badge } from "../../atoms/feedback"
 import { GhostButton } from "../../atoms/buttons"
+import { Icon } from "@/components/atoms/content/icon"
 </script>

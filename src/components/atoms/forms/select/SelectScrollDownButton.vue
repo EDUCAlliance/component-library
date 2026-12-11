@@ -2,6 +2,7 @@
 import { cn } from "@/lib/utils"
 import { SelectScrollDownButton, type SelectScrollDownButtonProps, useForwardProps } from "reka-ui"
 import { computed, type HTMLAttributes } from "vue"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = defineProps<SelectScrollDownButtonProps & { class?: HTMLAttributes["class"] }>()
 
@@ -21,7 +22,7 @@ const forwardedProps = useForwardProps(delegatedProps)
     :class="cn('flex cursor-default items-center justify-center py-1', props.class)"
   >
     <slot>
-      <font-awesome-icon :icon="['fas', 'chevron-down']" class="text-[16px]" />
+      <Icon name="chevron-down" class="text-[16px]" />
     </slot>
   </SelectScrollDownButton>
 </template>

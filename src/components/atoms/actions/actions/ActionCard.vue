@@ -6,8 +6,8 @@
     class="group relative cursor-pointer p-4 duration-150 sm:p-6 md:p-8"
   >
     <slot />
-    <font-awesome-icon
-      :icon="['fas', 'arrow-right']"
+    <Icon
+      name="arrow-right"
       :class="arrowClasses"
       class="absolute top-4 right-4 -rotate-45 text-xl opacity-70 duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100 sm:top-6 sm:right-6 sm:text-2xl"
     />
@@ -18,6 +18,7 @@
 import { computed, provide } from "vue"
 import type { ActionCardProps } from "./types"
 import { cn } from "@/lib/utils"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = withDefaults(defineProps<ActionCardProps>(), {
   color: "violet",

@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/atoms/content/icon"
+
 export interface ActionsProps {
   class?: string
 }
@@ -22,9 +24,9 @@ export interface ActionCardProps {
 
 export interface ActionCardIconProps {
   /**
-   * FontAwesome icon array, e.g., ['fas', 'handshake']
+   * Name of a library icon, e.g. "handshake". Use the default slot for any other icon.
    */
-  icon: [string, string]
+  icon?: IconName
   class?: string
 }
 

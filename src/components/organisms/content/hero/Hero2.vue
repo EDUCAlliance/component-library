@@ -16,7 +16,7 @@
       <div class="flex gap-6">
         <PrimaryButton size="lg" dark>Join now</PrimaryButton>
         <GhostButton size="lg" class="text-white-primary">
-          <font-awesome-icon icon="fa-solid fa-arrow-up-right-from-square" />
+          <Icon name="arrow-up-right-from-square" />
           Visit OpenUp
         </GhostButton>
       </div>
@@ -27,4 +27,5 @@
 <script setup lang="ts">
 import { BackgroundImage } from "@/components/atoms/content"
 import { GhostButton, PrimaryButton } from "@/components/atoms/buttons"
+import { Icon } from "@/components/atoms/content/icon"
 </script>

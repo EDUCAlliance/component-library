@@ -27,7 +27,7 @@ export const OutlinedVariant: Story = {
     template: `
       <Actions>
         <ActionCard color="violet" variant="outlined">
-          <ActionCardIcon :icon="['fas', 'handshake']" />
+          <ActionCardIcon icon="handshake" />
           <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
           <ActionCardDescription>
             Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -35,7 +35,7 @@ export const OutlinedVariant: Story = {
           </ActionCardDescription>
         </ActionCard>
         <ActionCard color="orange" variant="outlined">
-          <ActionCardIcon :icon="['fas', 'handshake']" />
+          <ActionCardIcon icon="handshake" />
           <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
           <ActionCardDescription>
             Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -43,7 +43,7 @@ export const OutlinedVariant: Story = {
           </ActionCardDescription>
         </ActionCard>
         <ActionCard color="pink" variant="outlined">
-          <ActionCardIcon :icon="['fas', 'handshake']" />
+          <ActionCardIcon icon="handshake" />
           <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
           <ActionCardDescription>
             Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -51,7 +51,7 @@ export const OutlinedVariant: Story = {
           </ActionCardDescription>
         </ActionCard>
         <ActionCard color="green" variant="outlined">
-          <ActionCardIcon :icon="['fas', 'handshake']" />
+          <ActionCardIcon icon="handshake" />
           <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
           <ActionCardDescription>
             Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -76,7 +76,7 @@ export const FilledVariant: Story = {
     template: `
       <Actions>
         <ActionCard color="violet" variant="filled">
-          <ActionCardIcon :icon="['fas', 'handshake']" />
+          <ActionCardIcon icon="handshake" />
           <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
           <ActionCardDescription>
             Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -84,7 +84,7 @@ export const FilledVariant: Story = {
           </ActionCardDescription>
         </ActionCard>
         <ActionCard color="orange" variant="filled">
-          <ActionCardIcon :icon="['fas', 'handshake']" />
+          <ActionCardIcon icon="handshake" />
           <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
           <ActionCardDescription>
             Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -92,7 +92,7 @@ export const FilledVariant: Story = {
           </ActionCardDescription>
         </ActionCard>
         <ActionCard color="pink" variant="filled">
-          <ActionCardIcon :icon="['fas', 'handshake']" />
+          <ActionCardIcon icon="handshake" />
           <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
           <ActionCardDescription>
             Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -100,7 +100,7 @@ export const FilledVariant: Story = {
           </ActionCardDescription>
         </ActionCard>
         <ActionCard color="green" variant="filled">
-          <ActionCardIcon :icon="['fas', 'handshake']" />
+          <ActionCardIcon icon="handshake" />
           <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
           <ActionCardDescription>
             Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -125,7 +125,7 @@ export const WithLinks: Story = {
     template: `
       <Actions>
         <ActionCard color="violet" variant="outlined" link="https://example.com/educ-share">
-          <ActionCardIcon :icon="['fas', 'handshake']" />
+          <ActionCardIcon icon="handshake" />
           <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
           <ActionCardDescription>
             Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -133,21 +133,21 @@ export const WithLinks: Story = {
           </ActionCardDescription>
         </ActionCard>
         <ActionCard color="orange" variant="outlined" link="https://example.com/educ-connect">
-          <ActionCardIcon :icon="['fas', 'users']" />
+          <ActionCardIcon icon="users" />
           <ActionCardTitle>EDUC-CONNECT</ActionCardTitle>
           <ActionCardDescription>
             Building bridges between institutions to foster collaboration and knowledge sharing.
           </ActionCardDescription>
         </ActionCard>
         <ActionCard color="pink" variant="outlined" link="https://example.com/educ-research">
-          <ActionCardIcon :icon="['fas', 'flask']" />
+          <ActionCardIcon icon="flask" />
           <ActionCardTitle>EDUC-RESEARCH</ActionCardTitle>
           <ActionCardDescription>
             Supporting innovative research initiatives across multiple disciplines.
           </ActionCardDescription>
         </ActionCard>
         <ActionCard color="green" variant="outlined" link="https://example.com/educ-learn">
-          <ActionCardIcon :icon="['fas', 'graduation-cap']" />
+          <ActionCardIcon icon="graduation-cap" />
           <ActionCardTitle>EDUC-LEARN</ActionCardTitle>
           <ActionCardDescription>
             Empowering students and educators with cutting-edge learning tools.

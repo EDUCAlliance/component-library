@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "vue"
 import { cn } from "@/lib/utils"
 import { useVModel } from "@vueuse/core"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = defineProps<{
   defaultValue?: string | number
@@ -34,10 +34,10 @@ const stateClasses = {
 }
 
 const iconMap = {
-  error: ["fas", "circle-exclamation"],
-  success: ["fas", "circle-check"],
-  warning: ["fas", "triangle-exclamation"],
-}
+  error: "circle-exclamation",
+  success: "circle-check",
+  warning: "triangle-exclamation",
+} as const
 </script>
 
 <template>
@@ -108,8 +108,8 @@ const iconMap = {
         v-if="props.state && props.state !== 'default'"
         class="pointer-events-none absolute top-3 right-4 flex items-center"
       >
-        <FontAwesomeIcon
-          :icon="iconMap[props.state]"
+        <Icon
+          :name="iconMap[props.state]"
           :class="[
             'text-[16px]',
             props.state === 'error' && 'text-error-primary',

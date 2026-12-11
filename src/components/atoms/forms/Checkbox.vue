@@ -12,15 +12,15 @@
         :class="classes"
         @change="onInputChange"
       />
-      <font-awesome-icon
-        :icon="['fas', 'check']"
+      <Icon
+        name="check"
         :class="[
           'pointer-events-none col-start-1 row-start-1 size-3 self-center justify-self-center stroke-3 text-[12px] opacity-0 duration-200 group-has-checked:opacity-100',
           iconColorClass,
         ]"
       />
-      <font-awesome-icon
-        :icon="['fas', 'minus']"
+      <Icon
+        name="minus"
         :class="[
           'pointer-events-none col-start-1 row-start-1 self-center justify-self-center stroke-3 text-[12px] opacity-0 duration-200 group-indeterminate:opacity-100',
           iconColorClass,
@@ -47,6 +47,7 @@
 
 <script setup lang="ts">
 import { computed, ref, useId } from "vue"
+import { Icon } from "@/components/atoms/content/icon"
 
 // import { ref } from "vue"
 // import { Switch } from "@headlessui/vue"

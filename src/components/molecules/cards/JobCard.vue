@@ -18,11 +18,11 @@
       <CardDivider class="my-3" />
       <div class="grid gap-2 md:grid-cols-2">
         <div class="flex items-center gap-2">
-          <font-awesome-icon :icon="['fas', 'flag']" class="size-4" />
+          <Icon name="flag" class="size-4" />
           <p>Horten, Norway</p>
         </div>
         <div class="flex items-center gap-2">
-          <font-awesome-icon :icon="['fas', 'money-bill']" class="size-4" />
+          <Icon name="money-bill" class="size-4" />
           <p>NOK 624.500–821.100 per year</p>
         </div>
       </div>
@@ -30,7 +30,7 @@
     </CardBody>
     <CardFooter class="px-6 pb-6">
       <GhostButton class="text-pink-primary" size="auto">
-        View detail <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-4" />
+        View detail <Icon name="arrow-right" class="size-4" />
       </GhostButton>
     </CardFooter>
   </Card>
@@ -41,4 +41,5 @@ import { Card, CardBody, CardFooter } from "../../atoms/data-display/card"
 import { Badge } from "../../atoms/feedback"
 import CardDivider from "../../atoms/data-display/card/CardDivider.vue"
 import { GhostButton } from "../../atoms/buttons"
+import { Icon } from "@/components/atoms/content/icon"
 </script>

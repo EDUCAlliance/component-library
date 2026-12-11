@@ -3,6 +3,7 @@ import { EDUCLogo } from "@/components/atoms/content/logos"
 import NavigationLink from "./NavigationLink.vue"
 import { GhostButton, PrimaryButton } from "@/components/atoms/buttons"
 import { ref } from "vue"
+import { Icon } from "@/components/atoms/content/icon"
 
 const isOpen = ref(false)
 </script>
@@ -18,10 +19,10 @@ const isOpen = ref(false)
       </div>
       <div class="flex items-center gap-6">
         <GhostButton class="text-black-tertiary h-12 w-12 justify-center [&>svg]:size-5!">
-          <font-awesome-icon :icon="['fas', 'search']" />
+          <Icon name="magnifying-glass" />
         </GhostButton>
         <GhostButton class="text-black-tertiary font-semibold">
-          English <font-awesome-icon :icon="['fas', 'chevron-down']" class="text-sm" />
+          English <Icon name="chevron-down" class="text-sm" />
         </GhostButton>
         <PrimaryButton>Log in</PrimaryButton>
       </div>

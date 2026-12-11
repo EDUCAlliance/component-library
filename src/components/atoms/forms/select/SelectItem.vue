@@ -9,6 +9,7 @@ import {
   useForwardProps,
 } from "reka-ui"
 import { computed, type HTMLAttributes } from "vue"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = defineProps<
   SelectItemProps<AcceptableValue | boolean> & { class?: HTMLAttributes["class"] }
@@ -36,7 +37,7 @@ const forwardedProps = useForwardProps(delegatedProps)
   >
     <span class="absolute right-2 flex size-3.5 items-center justify-center">
       <SelectItemIndicator>
-        <font-awesome-icon :icon="['fas', 'check']" class="text-[16px]" />
+        <Icon name="check" class="text-[16px]" />
       </SelectItemIndicator>
     </span>
 

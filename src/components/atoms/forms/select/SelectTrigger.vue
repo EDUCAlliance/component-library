@@ -10,6 +10,7 @@ import {
   useForwardProps,
 } from "reka-ui"
 import { selectClearContextKey, selectStateContextKey, type SelectState } from "./context"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = defineProps<SelectTriggerProps & { class?: HTMLAttributes["class"] }>()
 
@@ -52,10 +53,10 @@ const stateClasses = {
 }
 
 const iconMap = {
-  error: ["fas", "circle-exclamation"],
-  success: ["fas", "circle-check"],
-  warning: ["fas", "triangle-exclamation"],
-}
+  error: "circle-exclamation",
+  success: "circle-check",
+  warning: "triangle-exclamation",
+} as const
 </script>
 
 <template>
@@ -81,12 +82,12 @@ const iconMap = {
       @pointerdown.stop.prevent
       @click.stop.prevent="clear"
     >
-      <font-awesome-icon :icon="['fas', 'xmark']" class="text-[12px]" />
+      <Icon name="xmark" class="size-3" />
     </span>
     <!-- Status Icon -->
-    <font-awesome-icon
+    <Icon
       v-if="state !== 'default'"
-      :icon="iconMap[state]"
+      :name="iconMap[state]"
       :class="
         cn(
           'text-[16px]',
@@ -98,9 +99,9 @@ const iconMap = {
       "
     />
     <SelectIcon as-child>
-      <font-awesome-icon
-        :icon="['fas', 'chevron-down']"
-        class="text-black-tertiary text-[12px] duration-200 ease-in-out group-data-[state=open]:rotate-180"
+      <Icon
+        name="chevron-down"
+        class="text-black-tertiary size-3 duration-200 ease-in-out group-data-[state=open]:rotate-180"
       />
     </SelectIcon>
   </SelectTrigger>

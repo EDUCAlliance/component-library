@@ -24,7 +24,7 @@
     </CardBody>
     <CardFooter class="relative">
       <GhostButton class="text-white-primary" size="auto">
-        View detail <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-4" />
+        View detail <Icon name="arrow-right" class="size-4" />
       </GhostButton>
     </CardFooter>
   </Card>
@@ -35,4 +35,5 @@ import { Card, CardHeader, CardBody, CardFooter } from "../../atoms/data-display
 import BackgroundImage from "../../atoms/content/BackgroundImage.vue"
 import CardDivider from "../../atoms/data-display/card/CardDivider.vue"
 import { GhostButton } from "../../atoms/buttons"
+import { Icon } from "@/components/atoms/content/icon"
 </script>

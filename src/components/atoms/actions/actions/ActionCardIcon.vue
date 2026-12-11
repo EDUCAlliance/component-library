@@ -1,6 +1,6 @@
 <template>
   <div :class="iconWrapperClasses">
-    <font-awesome-icon :icon="icon" :class="iconClasses" />
+    <slot><Icon v-if="icon" :name="icon" /></slot>
   </div>
 </template>
 
@@ -8,6 +8,7 @@
 import { inject, computed } from "vue"
 import type { ActionCardIconProps, ActionCardProps } from "./types"
 import { cn } from "@/lib/utils"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = withDefaults(defineProps<ActionCardIconProps>(), {
   class: "",
@@ -48,18 +49,15 @@ const iconColorClasses = {
   },
 }
 
-const baseWrapperClasses = "flex h-10 w-10 items-center justify-center rounded-full sm:h-12 sm:w-12"
-const baseIconClasses = "text-lg sm:text-xl"
+const baseWrapperClasses =
+  "flex h-10 w-10 items-center justify-center rounded-full text-lg sm:h-12 sm:w-12 sm:text-xl"
 
 const iconWrapperClasses = computed(() =>
   cn(
     baseWrapperClasses,
     iconWrapperColorClasses[actionCardContext.variant!][actionCardContext.color!],
+    iconColorClasses[actionCardContext.variant!][actionCardContext.color!],
     props.class,
   ),
-)
-
-const iconClasses = computed(() =>
-  cn(baseIconClasses, iconColorClasses[actionCardContext.variant!][actionCardContext.color!]),
 )
 </script>

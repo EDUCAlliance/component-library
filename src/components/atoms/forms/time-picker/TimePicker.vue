@@ -2,7 +2,6 @@
 import { computed, ref, useId, type HTMLAttributes, type Ref } from "vue"
 import { useVModel } from "@vueuse/core"
 import { Time } from "@internationalized/date"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import {
   ListboxContent,
   ListboxItem,
@@ -15,6 +14,7 @@ import {
 } from "reka-ui"
 import { cn } from "@/lib/utils"
 import TimeField from "./TimeField.vue"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = withDefaults(
   defineProps<{
@@ -98,10 +98,10 @@ const stateClasses = {
 }
 
 const iconMap = {
-  error: ["fas", "circle-exclamation"],
-  success: ["fas", "circle-check"],
-  warning: ["fas", "triangle-exclamation"],
-}
+  error: "circle-exclamation",
+  success: "circle-check",
+  warning: "triangle-exclamation",
+} as const
 </script>
 
 <template>
@@ -146,13 +146,13 @@ const iconMap = {
             class="text-black-tertiary hover:text-black-primary flex cursor-pointer items-center"
             @click="clear"
           >
-            <FontAwesomeIcon :icon="['fas', 'xmark']" class="text-[14px]" />
+            <Icon name="xmark" class="text-[14px]" />
           </button>
 
           <!-- Status Icon -->
-          <FontAwesomeIcon
+          <Icon
             v-if="props.state !== 'default'"
-            :icon="iconMap[props.state]"
+            :name="iconMap[props.state]"
             :class="[
               'text-[16px]',
               props.state === 'error' && 'text-error-primary',
@@ -166,8 +166,8 @@ const iconMap = {
             aria-label="Choose time"
             class="text-black-primary focus-visible:bg-white-quaternary flex size-8 items-center justify-center rounded-md outline-none disabled:cursor-not-allowed"
           >
-            <FontAwesomeIcon
-              :icon="['fas', 'clock']"
+            <Icon
+              name="clock"
               :class="cn('text-[16px]', props.disabled && 'text-black-quinternary')"
             />
           </PopoverTrigger>

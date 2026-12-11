@@ -34,7 +34,7 @@
           <ButtonGroup>
             <SecondaryButton size="base">educ.openup.education/facilities</SecondaryButton>
             <SecondaryButton size="base" class="w-12 px-0!">
-              <font-awesome-icon :icon="['far', 'copy']" class="size-4" />
+              <Icon name="copy" class="size-4" />
             </SecondaryButton>
           </ButtonGroup>
         </div>
@@ -61,7 +61,7 @@
           <ButtonGroup>
             <SecondaryButton size="base">Download the call documentation</SecondaryButton>
             <SecondaryButton size="base" class="w-12 px-0!">
-              <font-awesome-icon :icon="['far', 'copy']" class="size-4" />
+              <Icon name="copy" class="size-4" />
             </SecondaryButton>
           </ButtonGroup>
 
@@ -70,21 +70,21 @@
               >Slides from the webinars & Experiences from the last call</SecondaryButton
             >
             <SecondaryButton size="base" class="w-12 px-0!">
-              <font-awesome-icon :icon="['far', 'copy']" class="size-4" />
+              <Icon name="copy" class="size-4" />
             </SecondaryButton>
           </ButtonGroup>
 
           <ButtonGroup>
             <SecondaryButton size="base">The recording from the webinar</SecondaryButton>
             <SecondaryButton size="base" class="w-12 px-0!">
-              <font-awesome-icon :icon="['far', 'copy']" class="size-4" />
+              <Icon name="copy" class="size-4" />
             </SecondaryButton>
           </ButtonGroup>
 
           <ButtonGroup>
             <SecondaryButton size="base">Final report</SecondaryButton>
             <SecondaryButton size="base" class="w-12 px-0!">
-              <font-awesome-icon :icon="['far', 'copy']" class="size-4" />
+              <Icon name="copy" class="size-4" />
             </SecondaryButton>
           </ButtonGroup>
         </div>
@@ -103,39 +103,39 @@
             <p class="font-bold">The EDUC member institutions are:</p>
             <div class="flex flex-col gap-2">
               <GhostButton size="auto">
-                <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+                <Icon name="arrow-right" class="size-3" />
                 University of Pécs
               </GhostButton>
               <GhostButton size="auto">
-                <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+                <Icon name="arrow-right" class="size-3" />
                 University of Potsdam
               </GhostButton>
               <GhostButton size="auto">
-                <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+                <Icon name="arrow-right" class="size-3" />
                 University of Cagliari
               </GhostButton>
               <GhostButton size="auto">
-                <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+                <Icon name="arrow-right" class="size-3" />
                 Jaume I University
               </GhostButton>
               <GhostButton size="auto">
-                <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+                <Icon name="arrow-right" class="size-3" />
                 University of South-Eastern Norway
               </GhostButton>
               <GhostButton size="auto">
-                <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+                <Icon name="arrow-right" class="size-3" />
                 Masaryk University
               </GhostButton>
               <GhostButton size="auto">
-                <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+                <Icon name="arrow-right" class="size-3" />
                 University Paris Nanterre
               </GhostButton>
               <GhostButton size="auto">
-                <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+                <Icon name="arrow-right" class="size-3" />
                 University of Rennes
               </GhostButton>
               <GhostButton size="auto">
-                <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+                <Icon name="arrow-right" class="size-3" />
                 Vasyl Stefanyk Precarpathian National University
               </GhostButton>
             </div>
@@ -178,6 +178,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../../../atoms/others/accordion"
+import { Icon } from "@/components/atoms/content/icon"
 
 // Description list component for research project calls with action buttons and institutional links
 </script>
