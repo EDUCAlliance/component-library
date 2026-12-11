@@ -24,12 +24,8 @@ export default defineConfig({
       // Externalize deps that shouldn't be bundled
       external: [
         "vue",
-        "@fortawesome/fontawesome-svg-core",
-        "@fortawesome/free-brands-svg-icons",
-        "@fortawesome/free-regular-svg-icons",
-        "@fortawesome/free-solid-svg-icons",
-        "@fortawesome/vue-fontawesome",
         "@headlessui/vue",
+        "@internationalized/date",
         "@vueuse/core",
         "lucide-vue-next",
         "reka-ui",

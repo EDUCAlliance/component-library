@@ -8,7 +8,7 @@
     <p class="text-sm font-bold">Staff Week · Digital Course Development and Virtual Mobility</p>
     <p class="text-sm opacity-70">University od Pécs · Hungary</p>
     <GhostButton class="text-white-primary" size="sm">
-      See what's coming next <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-4" />
+      See what's coming next <Icon name="arrow-right" class="size-4" />
     </GhostButton>
   </NotificationBar>
   <Hero3 />
@@ -146,10 +146,10 @@
     <div class="flex">
       <Input placeholder="Placeholder">
         <template #prefix>
-          <font-awesome-icon :icon="['fas', 'user']" />
+          <Icon name="user" />
         </template>
         <!-- <template #suffix>
-          <font-awesome-icon :icon="['fas', 'question-circle']" />
+          <Icon name="circle-question" />
         </template> -->
         <template #helper>
           <span>Helper or error message here</span>
@@ -172,7 +172,7 @@
     <Breadcrumbs>
       <BreadcrumbsLink href="/">
         <BreadcrumbsIcon>
-          <font-awesome-icon :icon="['fas', 'house']" class="text-[20px]" />
+          <Icon name="house" class="text-[20px]" />
         </BreadcrumbsIcon>
       </BreadcrumbsLink>
       <BreadcrumbsArrow />
@@ -181,9 +181,9 @@
       <BreadcrumbsLink href="/projects/1"> Lorem ipsum </BreadcrumbsLink>
     </Breadcrumbs>
 
-    <font-awesome-icon :icon="['fas', 'user']" />
+    <Icon name="user" />
     <Alert variant="warning">
-      <font-awesome-icon :icon="['fas', 'circle-exclamation']" :style="{ fontSize: '16px' }" />
+      <Icon name="circle-exclamation" :style="{ fontSize: '16px' }" />
       <AlertTitle>Heads up!</AlertTitle>
       <AlertDescription> You can add components to your app using the cli. </AlertDescription>
     </Alert>
@@ -325,7 +325,7 @@
   <div class="my-12">
     <Actions>
       <ActionCard color="violet" variant="outlined">
-        <ActionCardIcon :icon="['fas', 'handshake']" />
+        <ActionCardIcon icon="handshake" />
         <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
         <ActionCardDescription>
           Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -333,7 +333,7 @@
         </ActionCardDescription>
       </ActionCard>
       <ActionCard color="orange" variant="outlined">
-        <ActionCardIcon :icon="['fas', 'handshake']" />
+        <ActionCardIcon icon="handshake" />
         <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
         <ActionCardDescription>
           Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -341,7 +341,7 @@
         </ActionCardDescription>
       </ActionCard>
       <ActionCard color="pink" variant="outlined">
-        <ActionCardIcon :icon="['fas', 'handshake']" />
+        <ActionCardIcon icon="handshake" />
         <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
         <ActionCardDescription>
           Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -349,7 +349,7 @@
         </ActionCardDescription>
       </ActionCard>
       <ActionCard color="green" variant="outlined">
-        <ActionCardIcon :icon="['fas', 'handshake']" />
+        <ActionCardIcon icon="handshake" />
         <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
         <ActionCardDescription>
           Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -361,7 +361,7 @@
   <div class="my-12">
     <Actions>
       <ActionCard color="violet" variant="filled">
-        <ActionCardIcon :icon="['fas', 'handshake']" />
+        <ActionCardIcon icon="handshake" />
         <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
         <ActionCardDescription>
           Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -369,7 +369,7 @@
         </ActionCardDescription>
       </ActionCard>
       <ActionCard color="orange" variant="filled">
-        <ActionCardIcon :icon="['fas', 'handshake']" />
+        <ActionCardIcon icon="handshake" />
         <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
         <ActionCardDescription>
           Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -377,7 +377,7 @@
         </ActionCardDescription>
       </ActionCard>
       <ActionCard color="pink" variant="filled">
-        <ActionCardIcon :icon="['fas', 'handshake']" />
+        <ActionCardIcon icon="handshake" />
         <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
         <ActionCardDescription>
           Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -385,7 +385,7 @@
         </ActionCardDescription>
       </ActionCard>
       <ActionCard color="green" variant="filled">
-        <ActionCardIcon :icon="['fas', 'handshake']" />
+        <ActionCardIcon icon="handshake" />
         <ActionCardTitle>EDUC-SHARE</ActionCardTitle>
         <ActionCardDescription>
           Aims at introducing pilot tools to enhance multidisciplinary collaborative research,
@@ -406,7 +406,7 @@
 
   <ItemCard>
     <template #icon>
-      <font-awesome-icon :icon="['fas', 'user']" />
+      <Icon name="user" />
     </template>
     <p>Hello world!</p>
   </ItemCard>
@@ -439,13 +439,13 @@
         <FooterLink
           href="https://courses.educalliance.eu/assets/files/EDUC%20Course%20Catalogue%20Cookies%20Policy.pdf"
         >
-          <FontAwesomeIcon icon="fa-solid fa-cookie" class="size-4" />
+          <Icon name="cookie" class="size-4" />
           <span>Cookie policy</span>
         </FooterLink>
         <FooterLink
           href="https://courses.educalliance.eu/assets/files/EDUC%20Course%20Catalogue%20Legal%20Notice%20Privacy%20Policy.pdf"
         >
-          <FontAwesomeIcon icon="fa-solid fa-user-shield" class="size-4" />
+          <Icon name="user-shield" class="size-4" />
           <span>Privacy policy</span>
         </FooterLink>
       </FooterCol>
@@ -468,7 +468,6 @@ import {
   BreadcrumbsArrow,
   BreadcrumbsIcon,
 } from "./atoms/navigation/breadcrumbs/breadcrumbs"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "./atoms/overlays/hover-card"
 import Footer from "./Footer.vue"
 import {
@@ -536,6 +535,7 @@ import FooterLinks from "./organisms/navigation/footer/FooterLinks.vue"
 import FooterCol from "./organisms/navigation/footer/FooterCol.vue"
 import FooterLink from "./organisms/navigation/footer/FooterLink.vue"
 import FooterCopyright from "./organisms/navigation/footer/FooterCopyright.vue"
+import { Icon } from "@/components/atoms/content/icon"
 
 defineProps<{
   msg: string

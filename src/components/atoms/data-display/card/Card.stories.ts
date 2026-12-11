@@ -88,7 +88,7 @@ export const ProjectCard: Story = {
         </CardBody>
         <CardFooter>
           <GhostButton class="text-violet-primary" size="auto">
-            View detail <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-4" />
+            View detail <Icon name="arrow-right" class="size-4" />
           </GhostButton>
         </CardFooter>
       </Card>
@@ -178,7 +178,7 @@ export const ProjectCardWithImage: Story = {
         </CardBody>
         <CardFooter>
           <GhostButton class="text-violet-primary" size="auto">
-            View detail <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-4" />
+            View detail <Icon name="arrow-right" class="size-4" />
           </GhostButton>
         </CardFooter>
       </Card>
@@ -260,7 +260,7 @@ export const FacilityCard: Story = {
         </CardBody>
         <CardFooter class="relative">
           <GhostButton class="text-white-primary" size="auto">
-            View detail <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-4" />
+            View detail <Icon name="arrow-right" class="size-4" />
           </GhostButton>
         </CardFooter>
       </Card>
@@ -332,11 +332,11 @@ export const JobCard: Story = {
           <CardDivider class="my-3" />
           <div class="grid gap-2 md:grid-cols-2">
             <div class="flex items-center gap-2">
-              <font-awesome-icon :icon="['fas', 'flag']" class="size-4" />
+              <Icon name="flag" class="size-4" />
               <p>Horten, Norway</p>
             </div>
             <div class="flex items-center gap-2">
-              <font-awesome-icon :icon="['fas', 'money-bill']" class="size-4" />
+              <Icon name="money-bill" class="size-4" />
               <p>NOK 624.500–821.100 per year</p>
             </div>
           </div>
@@ -344,7 +344,7 @@ export const JobCard: Story = {
         </CardBody>
         <CardFooter class="px-6 pb-6">
           <GhostButton class="text-pink-primary" size="auto">
-            View detail <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-4" />
+            View detail <Icon name="arrow-right" class="size-4" />
           </GhostButton>
         </CardFooter>
       </Card>
@@ -414,7 +414,7 @@ export const CourseCard: Story = {
           <CardDivider class="my-3" />
           <div class="flex items-center justify-between">
             <p class="text-sm font-medium tracking-wider uppercase">Course</p>
-            <font-awesome-icon :icon="['far', 'heart']" class="size-5 text-black-tertiary" />
+            <Icon name="heart" class="size-5 text-black-tertiary" />
           </div>
           <h4 class="mt-2 text-2xl font-bold leading-tight">
             Linguistic Landscapes: languages in the public space
@@ -433,11 +433,11 @@ export const CourseCard: Story = {
           <CardDivider class="my-3" />
           <div class="grid gap-2 md:grid-cols-2">
             <div class="flex items-center gap-2">
-              <font-awesome-icon :icon="['fas', 'stopwatch']" class="size-4" />
+              <Icon name="stopwatch" class="size-4" />
               <p class="font-semibold text-pink-primary">Until 25th Nov 2025</p>
             </div>
             <div class="flex items-center gap-2">
-              <font-awesome-icon :icon="['fas', 'flag']" class="size-4" />
+              <Icon name="flag" class="size-4" />
               <p>Virtual</p>
             </div>
           </div>
@@ -445,7 +445,7 @@ export const CourseCard: Story = {
         </CardBody>
         <CardFooter class="px-4 pb-6">
           <GhostButton class="text-pink-primary" size="auto">
-            View detail <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-4" />
+            View detail <Icon name="arrow-right" class="size-4" />
           </GhostButton>
         </CardFooter>
       </Card>
@@ -587,7 +587,7 @@ export const PodcastCard: Story = {
     </CardBody>
     <CardFooter>
       <GhostButton class="text-pink-primary" size="auto">
-        View detail <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+        View detail <Icon name="arrow-right" class="size-3" />
       </GhostButton>
     </CardFooter>
   </Card>
@@ -639,7 +639,7 @@ export const BasicCard: Story = {
         </CardBody>
         <CardFooter>
           <GhostButton class="text-pink-primary" size="auto">
-            View detail <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+            View detail <Icon name="arrow-right" class="size-3" />
           </GhostButton>
         </CardFooter>
       </Card>

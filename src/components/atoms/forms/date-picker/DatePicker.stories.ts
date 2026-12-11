@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
 import { ref } from "vue"
-import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date"
+import { CalendarDate, CalendarDateTime, getLocalTimeZone, today } from "@internationalized/date"
 import DatePicker from "./DatePicker.vue"
 
 const meta = {
@@ -23,6 +23,21 @@ const meta = {
     disabled: { control: "boolean", description: "Disabled state" },
     readonly: { control: "boolean", description: "Readonly state" },
     locale: { control: "text", description: "Locale used for the trigger label and calendar." },
+    withTime: {
+      control: "boolean",
+      description: "Adds a time field under the calendar. The value is then a `CalendarDateTime`.",
+    },
+    hourCycle: {
+      control: "select",
+      options: [12, 24],
+      description: "Forces the 12 or 24 hour clock, defaults to the one used by `locale`.",
+    },
+    timeLabel: { control: "text", description: "Label of the time field." },
+    doneLabel: { control: "text", description: "Label of the button that closes the popover." },
+    invalidTimeMessage: {
+      control: "text",
+      description: "Shown when the time is outside `minValue` and `maxValue`.",
+    },
     minValue: { control: false, description: "Earliest selectable date." },
     maxValue: { control: false, description: "Latest selectable date." },
     isDateDisabled: {
@@ -55,6 +70,7 @@ Built from Reka UI \`Popover\` and the library \`Calendar\`. Values are \`DateVa
 
 - \`label\` and \`helper\` slots, same as \`Input\`.
 - \`state\` for form validation (error, success, warning).
+- \`withTime\` to pick the time as well.
 - Fully accessible and keyboard-navigable.
 
 <div style="display: flex; gap: 8px;">
@@ -95,6 +111,48 @@ const value = ref(new CalendarDate(2025, 1, 8))
 
 <template>
   <DatePicker v-model="value" />
+</template>`,
+      },
+    },
+  },
+}
+
+export const WithTime: Story = {
+  render: (args) => ({
+    components: { DatePicker },
+    setup() {
+      const value = ref(args.modelValue)
+
+      return { args, value }
+    },
+    template: `
+      <div class="flex flex-col gap-4">
+        <DatePicker v-bind="args" v-model="value" class="w-[300px]" />
+        <p class="text-black-tertiary text-sm">{{ value }}</p>
+      </div>
+    `,
+  }),
+  args: {
+    modelValue: new CalendarDateTime(2025, 1, 8, 9, 30),
+    withTime: true,
+    hourCycle: 24,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`withTime` adds a time field, preset to 00:00. A time outside `minValue` and `maxValue` is not written to the model.",
+      },
+      source: {
+        code: `<script setup lang="ts">
+import { ref } from "vue"
+import { CalendarDateTime } from "@internationalized/date"
+
+const value = ref(new CalendarDateTime(2025, 1, 8, 9, 30))
+</script>
+
+<template>
+  <DatePicker v-model="value" with-time :hour-cycle="24" />
 </template>`,
       },
     },

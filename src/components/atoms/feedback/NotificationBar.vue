@@ -17,15 +17,15 @@
       aria-label="Close notification"
       type="button"
     >
-      <font-awesome-icon :icon="['fas', 'xmark']" class="size-5" />
+      <Icon name="xmark" class="size-4.5" />
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed } from "vue"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import { cn } from "@/lib/utils"
+import { Icon } from "@/components/atoms/content/icon"
 
 const visible = ref(true)
 

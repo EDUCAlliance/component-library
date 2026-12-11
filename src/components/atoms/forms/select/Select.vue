@@ -3,17 +3,31 @@ import type { AcceptableValue, SelectRootEmits, SelectRootProps } from "reka-ui"
 import { SelectRoot, useForwardProps } from "reka-ui"
 import { reactiveOmit } from "@vueuse/core"
 import { computed, provide } from "vue"
-import { selectClearContextKey } from "./context"
+import { selectClearContextKey, selectStateContextKey, type SelectState } from "./context"
 
-const props = defineProps<SelectRootProps<AcceptableValue | boolean> & { clearable?: boolean }>()
+const props = defineProps<
+  SelectRootProps<AcceptableValue | boolean> & { clearable?: boolean; state?: SelectState }
+>()
 const emits = defineEmits<SelectRootEmits<AcceptableValue | boolean> & { clear: [] }>()
 
-const forwarded = useForwardProps(reactiveOmit(props, "clearable"))
+const forwarded = useForwardProps(reactiveOmit(props, "clearable", "state"))
+
+// Only descendants of SelectRoot can write to its model, so the trigger hands its clear function over.
+let clearModel: (() => void) | undefined
 
 provide(selectClearContextKey, {
   clearable: computed(() => props.clearable),
   onClear: () => emits("clear"),
+  registerClear: (clear) => {
+    clearModel = clear
+  },
 })
+provide(
+  selectStateContextKey,
+  computed(() => props.state ?? "default"),
+)
+
+defineExpose({ clear: () => clearModel?.() })
 </script>
 
 <template>

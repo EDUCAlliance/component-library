@@ -1,6 +1,5 @@
 import { expect, userEvent, within } from "storybook/test"
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import GhostButton from "../buttons/GhostButton.vue"
 
 import NotificationBar from "./NotificationBar.vue"
@@ -9,7 +8,7 @@ const meta = {
   title: "Atoms/Feedback/NotificationBar",
   component: NotificationBar,
   render: (args) => ({
-    components: { NotificationBar, GhostButton, FontAwesomeIcon },
+    components: { NotificationBar, GhostButton },
     setup() {
       return { args }
     },
@@ -19,7 +18,7 @@ const meta = {
           <p class="text-sm font-bold">{{ args.headline }}</p>
           <p class="text-sm opacity-70">{{ args.text }}</p>
           <ghost-button v-if="args.withButton" class="text-white-primary" size="sm">
-            See what's coming next <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-4" />
+            See what's coming next <Icon name="arrow-right" class="size-4" />
           </ghost-button>
         </template>
         <template v-else>{{ args.default }}</template>

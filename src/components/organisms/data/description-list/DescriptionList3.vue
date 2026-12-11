@@ -33,10 +33,7 @@
                 class="text-white-primary flex items-center gap-2 text-base font-medium hover:underline"
               >
                 Zsolt Bedo
-                <font-awesome-icon
-                  :icon="['fas', 'arrow-up-right-from-square']"
-                  class="text-white-primary/80 text-xs"
-                />
+                <Icon name="arrow-up-right-from-square" class="text-white-primary/80 text-xs" />
               </button>
             </div>
           </div>
@@ -46,14 +43,11 @@
             <h3 class="text-white-primary text-base font-bold">10 Rates</h3>
             <div class="flex items-center gap-2">
               <div class="flex items-center gap-1">
-                <font-awesome-icon :icon="['fas', 'star']" class="text-white-primary size-4" />
-                <font-awesome-icon :icon="['fas', 'star']" class="text-white-primary size-4" />
-                <font-awesome-icon :icon="['fas', 'star']" class="text-white-primary size-4" />
-                <font-awesome-icon
-                  :icon="['fas', 'star-half-stroke']"
-                  class="text-white-primary size-4"
-                />
-                <font-awesome-icon :icon="['far', 'star']" class="text-white-primary size-4" />
+                <Icon name="star" class="text-white-primary size-4" />
+                <Icon name="star" class="text-white-primary size-4" />
+                <Icon name="star" class="text-white-primary size-4" />
+                <Icon name="star-half-stroke" class="text-white-primary size-4" />
+                <Icon name="star-regular" class="text-white-primary size-4" />
               </div>
               <span class="text-white-primary text-base font-medium">3.5</span>
             </div>
@@ -131,10 +125,7 @@
           </Avatar>
           <button class="flex items-center gap-2 text-base font-medium hover:underline">
             Zsolt Bedo
-            <font-awesome-icon
-              :icon="['fas', 'arrow-up-right-from-square']"
-              class="text-black-sexternary text-xs"
-            />
+            <Icon name="arrow-up-right-from-square" class="text-black-sexternary text-xs" />
           </button>
         </div>
       </div>
@@ -146,6 +137,7 @@
 import { Badge } from "../../../atoms/feedback"
 import { BackgroundImage } from "../../../atoms/content"
 import { Avatar, AvatarImage, AvatarFallback } from "../../../atoms/data-display/avatar"
+import { Icon } from "@/components/atoms/content/icon"
 
 // Description list component for project showcases with background header and detailed information
 </script>

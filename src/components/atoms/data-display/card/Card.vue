@@ -30,7 +30,7 @@ const gradientStrokeBackground = gradientStrokeBackgroundByName[props.gradient ?
 const variantClasses =
   props.variant === "gradient"
     ? cn("border border-transparent text-black-primary", gradientStrokeBackground)
-    : "border border-gray-200 bg-white"
+    : "border border-black-quaternary bg-white-primary"
 
 // Gradient variant renders a gradient stroke using CSS border-image
 

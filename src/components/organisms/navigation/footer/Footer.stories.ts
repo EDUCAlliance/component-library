@@ -61,13 +61,13 @@ export const Composed: Story = {
             <FooterCol title="Contact us">
               <FooterLink href="#">Our staff</FooterLink>
               <FooterLink href="tel:+49456789123">
-                <font-awesome-icon :icon="['fas', 'phone']" class="text-[12px]" /> +49 456 789 123
+                <Icon name="phone" class="text-[12px]" /> +49 456 789 123
               </FooterLink>
               <FooterLink href="tel:+49456789123">
-                <font-awesome-icon :icon="['fas', 'phone']" class="text-[12px]" /> +49 456 789 123
+                <Icon name="phone" class="text-[12px]" /> +49 456 789 123
               </FooterLink>
               <FooterLink href="mailto:info@example.com">
-                <font-awesome-icon :icon="['fas', 'envelope']" class="text-[12px]" />
+                <Icon name="envelope" class="text-[12px]" />
                 info@example.com
               </FooterLink>
             </FooterCol>
@@ -105,12 +105,12 @@ export const Composed: Story = {
         </FooterLinks>
         <FooterCopyright />
         <FooterBottom>
-          <a href="#"><font-awesome-icon :icon="['fas', 'cookie']" class="text-[12px]" />Cookies Note</a>
+          <a href="#"><Icon name="cookie" class="text-[12px]" />Cookies Note</a>
       <a href="#"
-        ><font-awesome-icon :icon="['fas', 'newspaper']" class="text-[12px]" />Subscribe to
+        ><Icon name="newspaper" class="text-[12px]" />Subscribe to
         newsletter</a
       >
-      <a href="#"><font-awesome-icon :icon="['fas', 'shield-halved']" class="text-[12px]" />Imprint</a>
+      <a href="#"><Icon name="shield-halved" class="text-[12px]" />Imprint</a>
         </FooterBottom>
       </footer>
     `,
@@ -179,8 +179,8 @@ export const FooterLinksComponent: Story = {
       <FooterLinks>
         <FooterCol title="Contact us">
           <FooterLink href="#">Our staff</FooterLink>
-          <FooterLink href="tel:+49456789123"><font-awesome-icon :icon="['fas', 'phone']" class="text-[16px]" /> +49 456 789 123</FooterLink>
-          <FooterLink href="mailto:info@example.com"><font-awesome-icon :icon="['fas', 'envelope']" class="text-[16px]" /> info@example.com</FooterLink>
+          <FooterLink href="tel:+49456789123"><Icon name="phone" class="text-[16px]" /> +49 456 789 123</FooterLink>
+          <FooterLink href="mailto:info@example.com"><Icon name="envelope" class="text-[16px]" /> info@example.com</FooterLink>
         </FooterCol>
         <FooterCol title="Quick links">
           <FooterLink href="#">Home</FooterLink>
@@ -255,12 +255,12 @@ export const FooterBottomComponent: Story = {
     components: { FooterBottom },
     template: `
       <FooterBottom>
-          <a href="#"><font-awesome-icon :icon="['fas', 'cookie']" class="text-[12px]" />Cookies Note</a>
+          <a href="#"><Icon name="cookie" class="text-[12px]" />Cookies Note</a>
       <a href="#"
-        ><font-awesome-icon :icon="['fas', 'newspaper']" class="text-[12px]" />Subscribe to
+        ><Icon name="newspaper" class="text-[12px]" />Subscribe to
         newsletter</a
       >
-      <a href="#"><font-awesome-icon :icon="['fas', 'shield-halved']" class="text-[12px]" />Imprint</a>
+      <a href="#"><Icon name="shield-halved" class="text-[12px]" />Imprint</a>
         </FooterBottom>
     `,
   }),
@@ -268,12 +268,12 @@ export const FooterBottomComponent: Story = {
     docs: {
       source: {
         code: `<FooterBottom>
-          <a href="#"><font-awesome-icon :icon="['fas', 'cookie']" class="text-[12px]" />Cookies Note</a>
+          <a href="#"><Icon name="cookie" class="text-[12px]" />Cookies Note</a>
       <a href="#"
-        ><font-awesome-icon :icon="['fas', 'newspaper']" class="text-[12px]" />Subscribe to
+        ><Icon name="newspaper" class="text-[12px]" />Subscribe to
         newsletter</a
       >
-      <a href="#"><font-awesome-icon :icon="['fas', 'shield-halved']" class="text-[12px]" />Imprint</a>
+      <a href="#"><Icon name="shield-halved" class="text-[12px]" />Imprint</a>
         </FooterBottom>`,
       },
     },

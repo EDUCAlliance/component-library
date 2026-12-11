@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
 import { RangeCalendarPrev, type RangeCalendarPrevProps, useForwardProps } from "reka-ui"
 import { cn } from "@/lib/utils"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = defineProps<RangeCalendarPrevProps & { class?: HTMLAttributes["class"] }>()
 
@@ -24,7 +25,7 @@ const forwardedProps = useForwardProps(delegatedProps)
     v-bind="forwardedProps"
   >
     <slot>
-      <font-awesome-icon :icon="['fas', 'chevron-left']" class="text-sm" />
+      <Icon name="chevron-left" class="text-sm" />
     </slot>
   </RangeCalendarPrev>
 </template>

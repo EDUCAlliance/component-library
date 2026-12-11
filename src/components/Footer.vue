@@ -40,14 +40,9 @@
       </template>
     </FooterCopyright>
     <FooterBottom>
-      <a href="#"
-        ><font-awesome-icon :icon="['fas', 'cookie']" class="text-[16px]" />Cookies Note</a
-      >
-      <a href="#"
-        ><font-awesome-icon :icon="['fas', 'newspaper']" class="text-[16px]" />Subscribe to
-        newsletter</a
-      >
-      <a href="#"><font-awesome-icon :icon="['fas', 'book']" class="text-[16px]" />Imprint</a>
+      <a href="#"><Icon name="cookie" class="text-[16px]" />Cookies Note</a>
+      <a href="#"><Icon name="newspaper" class="text-[16px]" />Subscribe to newsletter</a>
+      <a href="#"><Icon name="book" class="text-[16px]" />Imprint</a>
     </FooterBottom>
   </footer>
 </template>
@@ -60,6 +55,7 @@ import {
   FooterBottom,
   FooterCopyright,
 } from "./organisms/navigation/footer"
+import { Icon } from "@/components/atoms/content/icon"
 
 defineSlots<{
   logo(props: Record<string, never>): import("vue").VNode[]

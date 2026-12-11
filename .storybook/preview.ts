@@ -1,20 +1,12 @@
 import type { Preview } from "@storybook/vue3-vite"
 import "../src/assets/main.css"
 
-// FontAwesome global registration for Storybook
+// Registered globally, so stories can use it in their templates
 import { setup } from "@storybook/vue3-vite"
-import { library } from "@fortawesome/fontawesome-svg-core"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
-import { fas } from "@fortawesome/free-solid-svg-icons"
-import { far } from "@fortawesome/free-regular-svg-icons"
-import { fab } from "@fortawesome/free-brands-svg-icons"
-
-library.add(fas)
-library.add(far)
-library.add(fab)
+import { Icon } from "../src/components/atoms/content/icon"
 
 setup((app) => {
-  app.component("font-awesome-icon", FontAwesomeIcon)
+  app.component("Icon", Icon)
 })
 
 const preview: Preview = {

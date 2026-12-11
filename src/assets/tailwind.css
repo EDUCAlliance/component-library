@@ -1,0 +1,11 @@
+/*
+ * Entry for apps that run their own Tailwind v4 build (published as `styles/tailwind.css`).
+ * The app's Tailwind generates the library's utilities together with its own, so both share
+ * one stylesheet in the right order. Paths are relative to `dist/styles`.
+ */
+@import "./app-tokens.css";
+@import "./animate.css";
+@import "./base.css";
+@import "./sonner.css";
+
+@source "../educ-component-library.es.js";

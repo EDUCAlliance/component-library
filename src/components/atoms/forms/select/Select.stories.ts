@@ -55,6 +55,11 @@ const meta = {
       description:
         "Shows a clear button in the trigger while a value is selected. Clicking it (or pressing Backspace/Delete on the trigger) resets the value and emits `clear`.",
     },
+    state: {
+      control: "select",
+      options: ["default", "error", "success", "warning"],
+      description: "Validation state (default, error, success, warning)",
+    },
     class: {
       control: "text",
       description: "Additional classes for the select root.",
@@ -83,7 +88,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**Select** is a dropdown component for choosing a single option from a list.\n\nCustom made for this library.\n\n- Fully accessible and keyboard-navigable.\n- Custom content and option rendering.\n- \`label\` and \`helper\` slots, same as \`Input\`.\n- Optional \`clearable\` prop with a \`clear\` event, same as \`Input\`.\n\n### Anatomy\n\n\`\`\`vue\n<Select>\n  <template #label>Label</template>\n  <SelectTrigger>\n    <SelectValue placeholder="…" />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectGroup>\n      <SelectLabel>Group heading</SelectLabel>\n      <SelectItem value="a">A</SelectItem>\n    </SelectGroup>\n    <SelectSeparator />\n  </SelectContent>\n  <template #helper>Helper text</template>\n</Select>\n\`\`\`\n\n### Sub-component props\n\n| Component | Prop | Description |\n| --- | --- | --- |\n| \`SelectTrigger\` | \`disabled\` | Disables only the trigger, the value stays submitted. |\n| \`SelectTrigger\` | \`class\` | Extra classes, typically the width. |\n| \`SelectContent\` | \`position\` | \`popper\` (default) or \`item-aligned\`. |\n| \`SelectContent\` | \`side\`, \`sideOffset\`, \`align\`, \`alignOffset\` | Placement of the dropdown against the trigger (\`popper\` only). |\n| \`SelectContent\` | \`avoidCollisions\` | Flip the dropdown when it would overflow the viewport. |\n| \`SelectContent\` | \`bodyLock\` | Lock body scroll while open, defaults to \`true\`. |\n| \`SelectContent\` | \`forceMount\` | Keep the content mounted while closed, for custom animations. |\n| \`SelectItem\` | \`value\` | Value written to the model, required. |\n| \`SelectItem\` | \`disabled\` | Makes the option unselectable. |\n| \`SelectItem\` | \`textValue\` | Typeahead text, needed when the option renders non-text content. |\n| \`SelectValue\` | \`placeholder\` | Shown while nothing is selected. |\n| \`SelectValue\` | \`maxDisplayed\` | With \`multiple\`, how many labels are listed before switching to a count. Defaults to \`2\`. |\n| \`SelectValue\` | \`formatSelected\` | Receives the count and returns the text, defaults to \`"3 selected"\` style. |\n| \`SelectValue\` | default slot | Custom rendering of the selected value, receives \`selectedLabel\` and \`modelValue\`. |\n\n<div style="display: flex; gap: 8px;">\n\n<a href="https://www.figma.com/design/kZqaOmwkPp8sjQpMeHR4nS/EDUC-UI-components?node-id=180-3086&t=Mkp3c5SrIIlNDlq2-4" target="_blank">\n  <img src="http://localhost:6006/src/stories/assets/buttons/figma-reference.png" alt="Figma reference" />\n</a>\n\n</div>\n        `,
+**Select** is a dropdown component for choosing a single option from a list.\n\nCustom made for this library.\n\n- Fully accessible and keyboard-navigable.\n- Custom content and option rendering.\n- \`label\` and \`helper\` slots, same as \`Input\`.\n- Optional \`clearable\` prop with a \`clear\` event, same as \`Input\`.\n- Exposes \`clear()\` on the template ref, so the value can be emptied from outside.\n- \`state\` for form validation (error, success, warning).\n\n### Anatomy\n\n\`\`\`vue\n<Select>\n  <template #label>Label</template>\n  <SelectTrigger>\n    <SelectValue placeholder="…" />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectGroup>\n      <SelectLabel>Group heading</SelectLabel>\n      <SelectItem value="a">A</SelectItem>\n    </SelectGroup>\n    <SelectSeparator />\n  </SelectContent>\n  <template #helper>Helper text</template>\n</Select>\n\`\`\`\n\n### Sub-component props\n\n| Component | Prop | Description |\n| --- | --- | --- |\n| \`SelectTrigger\` | \`disabled\` | Disables only the trigger, the value stays submitted. |\n| \`SelectTrigger\` | \`class\` | Extra classes, typically the width. |\n| \`SelectContent\` | \`position\` | \`popper\` (default) or \`item-aligned\`. |\n| \`SelectContent\` | \`side\`, \`sideOffset\`, \`align\`, \`alignOffset\` | Placement of the dropdown against the trigger (\`popper\` only). |\n| \`SelectContent\` | \`avoidCollisions\` | Flip the dropdown when it would overflow the viewport. |\n| \`SelectContent\` | \`bodyLock\` | Lock body scroll while open, defaults to \`true\`. |\n| \`SelectContent\` | \`forceMount\` | Keep the content mounted while closed, for custom animations. |\n| \`SelectItem\` | \`value\` | Value written to the model, required. |\n| \`SelectItem\` | \`disabled\` | Makes the option unselectable. |\n| \`SelectItem\` | \`textValue\` | Typeahead text, needed when the option renders non-text content. |\n| \`SelectValue\` | \`placeholder\` | Shown while nothing is selected. |\n| \`SelectValue\` | \`maxDisplayed\` | With \`multiple\`, how many labels are listed before switching to a count. Defaults to \`2\`. |\n| \`SelectValue\` | \`formatSelected\` | Receives the count and returns the text, defaults to \`"3 selected"\` style. |\n| \`SelectValue\` | default slot | Custom rendering of the selected value, receives \`selectedLabel\` and \`modelValue\`. |\n\n<div style="display: flex; gap: 8px;">\n\n<a href="https://www.figma.com/design/kZqaOmwkPp8sjQpMeHR4nS/EDUC-UI-components?node-id=180-3086&t=Mkp3c5SrIIlNDlq2-4" target="_blank">\n  <img src="http://localhost:6006/src/stories/assets/buttons/figma-reference.png" alt="Figma reference" />\n</a>\n\n</div>\n        `,
       },
       source: {
         code: `<Select>
@@ -319,6 +324,118 @@ export const Disabled: Story = {
     <SelectItem value="apple">Apple</SelectItem>
     <SelectItem value="banana" disabled>Banana (out of stock)</SelectItem>
   </SelectContent>
+</Select>`,
+      },
+    },
+  },
+}
+
+export const Error: Story = {
+  args: {
+    state: "error",
+  },
+  parameters: {
+    docs: {
+      source: {
+        code: `<Select state="error">
+  <SelectTrigger class="w-[300px]">
+    <SelectValue placeholder="Select a fruit" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="apple">Apple</SelectItem>
+    <SelectItem value="banana">Banana</SelectItem>
+    <SelectItem value="cherry">Cherry</SelectItem>
+  </SelectContent>
+</Select>`,
+      },
+    },
+  },
+}
+
+export const Success: Story = {
+  args: {
+    state: "success",
+  },
+  parameters: {
+    docs: {
+      source: {
+        code: `<Select state="success">
+  <SelectTrigger class="w-[300px]">
+    <SelectValue placeholder="Select a fruit" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="apple">Apple</SelectItem>
+    <SelectItem value="banana">Banana</SelectItem>
+    <SelectItem value="cherry">Cherry</SelectItem>
+  </SelectContent>
+</Select>`,
+      },
+    },
+  },
+}
+
+export const Warning: Story = {
+  args: {
+    state: "warning",
+  },
+  parameters: {
+    docs: {
+      source: {
+        code: `<Select state="warning">
+  <SelectTrigger class="w-[300px]">
+    <SelectValue placeholder="Select a fruit" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="apple">Apple</SelectItem>
+    <SelectItem value="banana">Banana</SelectItem>
+    <SelectItem value="cherry">Cherry</SelectItem>
+  </SelectContent>
+</Select>`,
+      },
+    },
+  },
+}
+
+export const Validation: Story = {
+  render: (args) => ({
+    components: { Select, SelectTrigger, SelectContent, SelectItem, SelectValue },
+    setup() {
+      const value = ref<string>()
+
+      return { args, value }
+    },
+    template: `
+      <Select v-bind="args" v-model="value" clearable :state="value ? 'success' : 'error'">
+        <template #label>Favourite fruit</template>
+        <SelectTrigger class="w-[300px]">
+          <SelectValue placeholder="Select a fruit" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="apple">Apple</SelectItem>
+          <SelectItem value="banana">Banana</SelectItem>
+          <SelectItem value="cherry">Cherry</SelectItem>
+        </SelectContent>
+        <template #helper>{{ value ? "Looks good." : "Please select a fruit." }}</template>
+      </Select>
+    `,
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story: "`state` reflects form validation, the `helper` slot carries the message.",
+      },
+      source: {
+        code: `<Select v-model="value" clearable :state="value ? 'success' : 'error'">
+  <template #label>Favourite fruit</template>
+  <SelectTrigger class="w-[300px]">
+    <SelectValue placeholder="Select a fruit" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="apple">Apple</SelectItem>
+    <SelectItem value="banana">Banana</SelectItem>
+    <SelectItem value="cherry">Cherry</SelectItem>
+  </SelectContent>
+  <template #helper>{{ value ? "Looks good." : "Please select a fruit." }}</template>
 </Select>`,
       },
     },

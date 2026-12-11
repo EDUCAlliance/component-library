@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite"
 import Input from "./Input.vue"
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 
 const meta = {
   title: "Atoms/Forms/Input",
@@ -23,7 +22,7 @@ const meta = {
     class: { control: "text", description: "Additional classes for the input wrapper" },
   },
   render: (args) => ({
-    components: { Input, FontAwesomeIcon },
+    components: { Input },
     setup() {
       return { args }
     },
@@ -40,6 +39,7 @@ Custom made for this library.
 
 - Supports prefix/suffix slots, label, helper, and all states.
 - Optional \`clearable\` prop with a \`clear\` event.
+- Exposes \`clear()\` on the template ref, so the value can be emptied from outside.
 - Fully accessible and keyboard-navigable.
 
 <div style="display: flex; gap: 8px;">
@@ -67,14 +67,14 @@ export const Base: Story = {
 
 export const WithPrefix: Story = {
   render: (args) => ({
-    components: { Input, FontAwesomeIcon },
+    components: { Input },
     setup() {
       return { args }
     },
     template: `
       <Input v-bind="args">
         <template #prefix>
-          <FontAwesomeIcon :icon="['fas', 'user']" />
+          <Icon name="user" />
         </template>
       </Input>
     `,
@@ -88,7 +88,7 @@ export const WithPrefix: Story = {
       source: {
         code: `<Input v-model="value" placeholder="With prefix">
   <template #prefix>
-    <FontAwesomeIcon :icon="['fas', 'user']" />
+    <Icon name="user" />
   </template>
 </Input>`,
       },
@@ -98,14 +98,14 @@ export const WithPrefix: Story = {
 
 export const WithSuffix: Story = {
   render: (args) => ({
-    components: { Input, FontAwesomeIcon },
+    components: { Input },
     setup() {
       return { args }
     },
     template: `
       <Input v-bind="args">
         <template #suffix>
-          <FontAwesomeIcon :icon="['fas', 'magnifying-glass']" />
+          <Icon name="magnifying-glass" />
         </template>
       </Input>
     `,
@@ -119,7 +119,7 @@ export const WithSuffix: Story = {
       source: {
         code: `<Input v-model="value" placeholder="With suffix">
   <template #suffix>
-    <FontAwesomeIcon :icon="['fas', 'magnifying-glass']" />
+    <Icon name="magnifying-glass" />
   </template>
 </Input>`,
       },

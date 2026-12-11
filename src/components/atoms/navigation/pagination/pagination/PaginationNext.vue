@@ -5,6 +5,7 @@ import { reactiveOmit } from "@vueuse/core"
 import { PaginationNext, type PaginationNextProps, useForwardProps } from "reka-ui"
 import { cn } from "@/lib/utils"
 import type { PaginationSize } from "./types"
+import { Icon } from "@/components/atoms/content/icon"
 
 const props = defineProps<PaginationNextProps & { class?: HTMLAttributes["class"] }>()
 
@@ -28,7 +29,7 @@ const size = inject<PaginationSize>("pagination-size", "base")
     "
   >
     <slot>
-      <font-awesome-icon icon="fa-solid fa-chevron-right" :class="size === 'sm' ? 'text-xs' : 'text-sm'" />
+      <Icon name="chevron-right" :class="size === 'sm' ? 'text-xs' : 'text-sm'" />
     </slot>
   </PaginationNext>
 </template>

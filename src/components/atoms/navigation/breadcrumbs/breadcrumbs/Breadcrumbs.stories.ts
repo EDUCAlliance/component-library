@@ -19,7 +19,7 @@ const meta = {
       <Breadcrumbs :class="args.class">
         <BreadcrumbsLink href="#">
           <BreadcrumbsIcon>
-            <font-awesome-icon :icon="['fas', 'house']" class="text-[16px]" />
+            <Icon name="house" class="text-[16px]" />
           </BreadcrumbsIcon>
         </BreadcrumbsLink>
         <BreadcrumbsArrow />

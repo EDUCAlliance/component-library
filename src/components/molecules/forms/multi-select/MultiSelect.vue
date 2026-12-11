@@ -4,6 +4,7 @@ import { PopoverRoot, PopoverTrigger, PopoverContent, PopoverPortal } from "reka
 import { Checkbox } from "@/components/atoms/forms"
 import PrimaryButton from "@/components/atoms/buttons/PrimaryButton.vue"
 import { cn } from "@/lib/utils"
+import { Icon } from "@/components/atoms/content/icon"
 
 export type MultiSelectOption = {
   value: string
@@ -20,16 +21,19 @@ const props = withDefaults(
     searchPlaceholder?: string
     disabled?: boolean
     class?: string
+    state?: "default" | "error" | "success" | "warning"
   }>(),
   {
     modelValue: () => [],
     placeholder: "All",
     searchPlaceholder: "Search...",
+    state: "default",
   },
 )
 
 const emit = defineEmits<{
   (e: "update:modelValue", value: string[]): void
+  (e: "clear"): void
 }>()
 
 const isOpen = ref(false)
@@ -56,6 +60,13 @@ const toggle = (value: string) => {
   emit("update:modelValue", next)
 }
 
+const clear = () => {
+  emit("update:modelValue", [])
+  emit("clear")
+}
+
+defineExpose({ clear })
+
 const close = () => {
   isOpen.value = false
 }
@@ -68,6 +79,22 @@ const triggerLabel = computed(() => {
   }
   return `${selected.length} selected`
 })
+
+const stateClasses = {
+  default: "border-black-quinternary data-[state=open]:border-black-primary",
+  error:
+    "border-error-primary focus-visible:border-error-primary data-[state=open]:border-error-primary text-error-quinternary",
+  success:
+    "border-success-primary focus-visible:border-success-primary data-[state=open]:border-success-primary text-success-quinternary",
+  warning:
+    "border-warning-primary focus-visible:border-warning-primary data-[state=open]:border-warning-primary text-warning-quinternary",
+}
+
+const iconMap = {
+  error: "circle-exclamation",
+  success: "circle-check",
+  warning: "triangle-exclamation",
+} as const
 </script>
 
 <template>
@@ -80,19 +107,41 @@ const triggerLabel = computed(() => {
           type="button"
           :disabled="disabled"
           :data-state="isOpen ? 'open' : 'closed'"
+          :aria-invalid="props.state === 'error' ? 'true' : undefined"
           :class="
             cn(
-              'border-black-quinternary focus-visible:border-ring group flex h-11 w-fit min-w-[160px] items-center justify-between gap-2 rounded-md border bg-transparent py-3 pr-3 pl-4 text-sm whitespace-nowrap shadow-xs transition-[color,border-radius] duration-150 outline-none',
+              'focus-visible:border-ring group flex h-11 w-fit min-w-[160px] items-center justify-between gap-2 rounded-md border bg-transparent py-3 pr-3 pl-4 text-sm whitespace-nowrap shadow-xs transition-[color,border-radius] duration-150 outline-none',
               'focus:ring-black-secondary hover:rounded-none focus:ring-2 focus:ring-offset-2',
               'disabled:cursor-not-allowed disabled:opacity-50',
-              'data-[state=open]:border-black-primary data-[state=open]:rounded-none',
+              'data-[state=open]:rounded-none',
+              stateClasses[props.state],
             )
           "
         >
           <span class="truncate">{{ triggerLabel }}</span>
-          <font-awesome-icon
-            :icon="['fas', 'chevron-down']"
-            class="text-black-tertiary ml-auto text-[12px] duration-200 ease-in-out group-data-[state=open]:rotate-180"
+
+          <!-- Status Icon -->
+          <Icon
+            v-if="props.state !== 'default'"
+            :name="iconMap[props.state]"
+            :class="
+              cn(
+                'ml-auto size-4 shrink-0',
+                props.state === 'error' && 'text-error-primary',
+                props.state === 'success' && 'text-success-primary',
+                props.state === 'warning' && 'text-warning-primary',
+              )
+            "
+          />
+
+          <Icon
+            name="chevron-down"
+            :class="
+              cn(
+                'text-black-tertiary size-3 shrink-0 duration-200 ease-in-out group-data-[state=open]:rotate-180',
+                props.state === 'default' && 'ml-auto',
+              )
+            "
           />
         </button>
       </PopoverTrigger>
@@ -115,10 +164,7 @@ const triggerLabel = computed(() => {
             v-if="options.length > 5"
             class="border-black-quinternary flex items-center gap-2 border-b px-4"
           >
-            <font-awesome-icon
-              :icon="['fas', 'magnifying-glass']"
-              class="text-black-tertiary shrink-0 text-[12px]"
-            />
+            <Icon name="magnifying-glass" class="text-black-tertiary size-3 shrink-0" />
             <input
               v-model="searchQuery"
               type="text"

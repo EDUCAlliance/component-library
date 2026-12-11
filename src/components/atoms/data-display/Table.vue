@@ -1,19 +1,26 @@
 <template>
-  <table :class="['w-full border-separate border-spacing-0']">
+  <table class="bg-white-primary w-full border-separate border-spacing-0 overflow-hidden">
     <thead>
       <tr>
         <th
           v-for="(col, idx) in columns"
           :key="idx"
-          :class="['px-4 py-2 text-left font-bold', colorBorderClass]"
+          :class="['bg-white-primary px-4 py-2 text-left font-semibold', colorBorderClass]"
         >
           <slot :name="`header-${col.key}`">{{ col.label }}</slot>
         </th>
       </tr>
     </thead>
     <tbody>
-      <tr v-for="(row, rowIdx) in rows" :key="rowIdx" class="border-b last:border-b-0">
-        <td v-for="(col, colIdx) in columns" :key="colIdx" class="px-4 py-2">
+      <tr v-for="(row, rowIdx) in rows" :key="rowIdx">
+        <td
+          v-for="(col, colIdx) in columns"
+          :key="colIdx"
+          :class="[
+            'bg-white-primary border-border px-4 py-2',
+            rowIdx < rows.length - 1 && 'border-b',
+          ]"
+        >
           <slot :name="`cell-${col.key}`" :row="row">{{ row[col.key] }}</slot>
         </td>
       </tr>
@@ -52,23 +59,3 @@ const colorBorderClass = computed(() => {
   }
 })
 </script>
-
-<style scoped>
-table {
-  border-collapse: separate;
-  border-spacing: 0;
-  background: white;
-  overflow: hidden;
-}
-thead th {
-  background: white;
-  font-weight: 600;
-}
-tbody td {
-  background: white;
-  border-bottom: 1px solid #e5e5e5;
-}
-tbody tr:last-child td {
-  border-bottom: none;
-}
-</style>

@@ -18,15 +18,14 @@
     </div>
     <div class="flex flex-1 items-center justify-between gap-8 p-4">
       <p class="font-bold"><slot /></p>
-      <font-awesome-icon
-        :icon="['fas', 'ellipsis-vertical']"
-        class="text-black-sexternary text-lg"
-      />
+      <Icon name="ellipsis-vertical" class="text-black-sexternary text-lg" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { Icon } from "@/components/atoms/content/icon"
+
 withDefaults(
   defineProps<{
     color?: "yellow" | "pink" | "green" | "orange" | "violet"

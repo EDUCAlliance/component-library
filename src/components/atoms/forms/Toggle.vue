@@ -15,10 +15,10 @@
         ]"
       >
         <div class="flex h-full w-1/2 items-center justify-center">
-          <font-awesome-icon :icon="['fas', 'xmark']" class="text-[8px]" />
+          <Icon name="xmark" class="text-[8px]" />
         </div>
         <div class="flex h-full w-1/2 items-center justify-center">
-          <font-awesome-icon :icon="['fas', 'check']" class="text-[8px]" />
+          <Icon name="check" class="text-[8px]" />
         </div>
       </div>
     </span>
@@ -29,6 +29,7 @@
 import { ref } from "vue"
 import { Switch } from "@headlessui/vue"
 import { computed } from "vue"
+import { Icon } from "@/components/atoms/content/icon"
 
 const internalValueRef = ref(false)
 

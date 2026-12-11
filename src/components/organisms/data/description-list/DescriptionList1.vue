@@ -12,7 +12,7 @@
     <!-- Course Type and Heart Icon -->
     <div class="mb-4 flex items-center justify-between">
       <span class="text-black-primary text-sm font-medium tracking-wide uppercase">Course</span>
-      <font-awesome-icon :icon="['far', 'heart']" class="text-black-quaternary text-lg" />
+      <Icon name="heart" class="text-black-quaternary text-lg" />
     </div>
 
     <!-- Main Headline -->
@@ -33,11 +33,11 @@
     <!-- Date and Location Info -->
     <div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
       <div class="flex items-center gap-2">
-        <font-awesome-icon :icon="['fas', 'stopwatch']" class="text-black-primary size-4" />
+        <Icon name="stopwatch" class="text-black-primary size-4" />
         <span class="text-green-primary font-medium">Until 25th Nov 2025</span>
       </div>
       <div class="flex items-center gap-2">
-        <font-awesome-icon :icon="['fas', 'flag']" class="text-black-primary size-4" />
+        <Icon name="flag" class="text-black-primary size-4" />
         <span class="text-black-primary font-medium">Virtual</span>
       </div>
     </div>
@@ -52,7 +52,7 @@
             <ButtonGroup>
               <SecondaryButton size="sm">www.uni-potsdam.de</SecondaryButton>
               <SecondaryButton size="sm" class="w-9 px-0!">
-                <font-awesome-icon :icon="['far', 'copy']" />
+                <Icon name="copy" />
               </SecondaryButton>
             </ButtonGroup>
           </div>
@@ -61,7 +61,7 @@
             <ButtonGroup>
               <SecondaryButton size="sm">educ-application@uni-potsdam.de</SecondaryButton>
               <SecondaryButton size="sm" class="w-9 px-0!">
-                <font-awesome-icon :icon="['far', 'copy']" />
+                <Icon name="copy" />
               </SecondaryButton>
             </ButtonGroup>
           </div>
@@ -76,7 +76,7 @@
             <ButtonGroup>
               <SecondaryButton size="sm">courses.educalliance.eu/course/121</SecondaryButton>
               <SecondaryButton size="sm" class="w-9 px-0!">
-                <font-awesome-icon :icon="['far', 'copy']" />
+                <Icon name="copy" />
               </SecondaryButton>
             </ButtonGroup>
           </div>
@@ -85,7 +85,7 @@
             <ButtonGroup>
               <SecondaryButton size="sm">EDUC Moodle</SecondaryButton>
               <SecondaryButton size="sm" class="w-9 px-0!">
-                <font-awesome-icon :icon="['far', 'question-circle']" />
+                <Icon name="circle-question" />
               </SecondaryButton>
             </ButtonGroup>
           </div>
@@ -100,7 +100,7 @@
             <ButtonGroup>
               <SecondaryButton size="sm">www.uni-potsdam.de</SecondaryButton>
               <SecondaryButton size="sm" class="w-9 px-0!">
-                <font-awesome-icon :icon="['far', 'copy']" />
+                <Icon name="copy" />
               </SecondaryButton>
             </ButtonGroup>
           </div>
@@ -109,7 +109,7 @@
             <ButtonGroup>
               <SecondaryButton size="sm">educ-application@uni-potsdam.de</SecondaryButton>
               <SecondaryButton size="sm" class="w-9 px-0!">
-                <font-awesome-icon :icon="['far', 'copy']" />
+                <Icon name="copy" />
               </SecondaryButton>
             </ButtonGroup>
           </div>
@@ -130,10 +130,7 @@
                 class="text-black-primary flex items-center gap-2 text-base font-medium hover:underline"
               >
                 Marta Lupica Spagnolo, Dr.
-                <font-awesome-icon
-                  :icon="['fas', 'arrow-up-right-from-square']"
-                  class="text-black-sexternary text-xs"
-                />
+                <Icon name="arrow-up-right-from-square" class="text-black-sexternary text-xs" />
               </button>
             </div>
           </div>
@@ -285,6 +282,7 @@ import {
   AccordionTrigger,
 } from "../../../atoms/others/accordion"
 import { Avatar, AvatarImage, AvatarFallback } from "../../../atoms/data-display/avatar"
+import { Icon } from "@/components/atoms/content/icon"
 
 // Description list component showcasing course information with collapsible sections
 </script>

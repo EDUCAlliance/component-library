@@ -52,7 +52,7 @@ export const CardsWithActions: Story = {
 This variant features colorful bordered cards with action buttons. Key characteristics:
 - Equal height cards with flex-grow content areas
 - Colored borders and shadows (pink, green, violet)
-- "Learn more" buttons with FontAwesome arrow icons
+- "Learn more" buttons with arrow icons
 - Responsive 3-column grid layout
 - Perfect for showcasing key capabilities with call-to-actions
         `,
@@ -89,7 +89,7 @@ This variant features colorful bordered cards with action buttons. Key character
             class="text-pink-primary inline-flex items-center gap-2 text-base font-medium hover:underline"
           >
             Learn more
-            <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+            <Icon name="arrow-right" class="size-3" />
           </button>
         </div>
       </div>
@@ -110,7 +110,7 @@ This variant features colorful bordered cards with action buttons. Key character
             class="text-green-primary inline-flex items-center gap-2 text-base font-medium hover:underline"
           >
             Learn more
-            <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+            <Icon name="arrow-right" class="size-3" />
           </button>
         </div>
       </div>
@@ -132,7 +132,7 @@ This variant features colorful bordered cards with action buttons. Key character
             class="text-violet-primary inline-flex items-center gap-2 text-base font-medium hover:underline"
           >
             Learn more
-            <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+            <Icon name="arrow-right" class="size-3" />
           </button>
         </div>
       </div>

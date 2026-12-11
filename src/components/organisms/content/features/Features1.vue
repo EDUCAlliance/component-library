@@ -29,7 +29,7 @@
               class="text-pink-primary inline-flex items-center gap-2 text-base font-medium hover:underline"
             >
               Learn more
-              <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+              <Icon name="arrow-right" class="size-3" />
             </button>
           </div>
         </div>
@@ -50,7 +50,7 @@
               class="text-green-primary inline-flex items-center gap-2 text-base font-medium hover:underline"
             >
               Learn more
-              <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+              <Icon name="arrow-right" class="size-3" />
             </button>
           </div>
         </div>
@@ -72,7 +72,7 @@
               class="text-violet-primary inline-flex items-center gap-2 text-base font-medium hover:underline"
             >
               Learn more
-              <font-awesome-icon :icon="['fas', 'arrow-right']" class="size-3" />
+              <Icon name="arrow-right" class="size-3" />
             </button>
           </div>
         </div>
@@ -82,5 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import { Icon } from "@/components/atoms/content/icon"
+
 // Features section with colorful cards and action buttons
 </script>
