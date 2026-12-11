@@ -83,10 +83,10 @@ const dates = shallowRef<DateRange>({ start: undefined, end: undefined })
 const startTime = shallowRef<Time>()
 const endTime = shallowRef<Time>()
 
-watch(open, (isOpen) => {
+watch([open, modelValue], ([isOpen, value]) => {
   if (!isOpen || !props.withTime) return
 
-  const { start, end } = modelValue.value ?? {}
+  const { start, end } = value ?? {}
   dates.value = { start: start && toCalendarDate(start), end: end && toCalendarDate(end) }
   startTime.value = start && "hour" in start ? toTime(start) : new Time(0, 0)
   endTime.value = end && "hour" in end ? toTime(end) : new Time(23, 59)
@@ -250,6 +250,7 @@ const iconMap = {
                     :aria-label="props.startTimeLabel"
                     :locale="props.locale"
                     :hour-cycle="props.hourCycle"
+                    :invalid="isTimeInvalid"
                     :class="timeFieldClasses"
                     @update:model-value="onStartTime"
                   />
@@ -261,6 +262,7 @@ const iconMap = {
                     :aria-label="props.endTimeLabel"
                     :locale="props.locale"
                     :hour-cycle="props.hourCycle"
+                    :invalid="isTimeInvalid"
                     :class="timeFieldClasses"
                     @update:model-value="onEndTime"
                   />

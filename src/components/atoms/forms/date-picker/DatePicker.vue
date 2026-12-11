@@ -81,10 +81,12 @@ const formattedValue = computed(() => {
 const date = shallowRef<DateValue>()
 const time = shallowRef<Time>()
 
-watch(open, (isOpen) => {
+watch([open, modelValue], ([isOpen, value], [wasOpen]) => {
   if (!isOpen || !props.withTime) return
 
-  const value = modelValue.value
+  // Deselecting the day in the calendar keeps the time for the next one.
+  if (wasOpen && !value && !date.value) return
+
   date.value = value && toCalendarDate(value)
   time.value = value && "hour" in value ? toTime(value) : new Time(0, 0)
 })
@@ -229,6 +231,7 @@ const iconMap = {
                     :aria-label="props.timeLabel"
                     :locale="props.locale"
                     :hour-cycle="props.hourCycle"
+                    :invalid="isTimeInvalid"
                     :class="
                       cn(
                         'bg-white-primary border-black-quinternary focus-within:border-black-primary h-9 rounded-md border px-3',

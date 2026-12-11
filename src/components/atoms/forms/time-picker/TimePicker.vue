@@ -135,6 +135,7 @@ const iconMap = {
             :max-value="props.maxValue"
             :disabled="props.disabled"
             :readonly="props.readonly"
+            :invalid="props.state === 'error'"
             :aria-labelledby="$slots.label ? labelId : undefined"
             :aria-label="$slots.label ? undefined : 'Time'"
           />
@@ -185,7 +186,11 @@ const iconMap = {
             selection-behavior="replace"
             @update:model-value="onSelect($event as number)"
           >
-            <ListboxContent class="max-h-60 overflow-y-auto py-1 outline-none">
+            <ListboxContent
+              class="max-h-60 overflow-y-auto py-1 outline-none"
+              :aria-labelledby="$slots.label ? labelId : undefined"
+              :aria-label="$slots.label ? undefined : 'Time'"
+            >
               <ListboxItem
                 v-for="option in options"
                 :key="option.minutes"
