@@ -1,6 +1,6 @@
 {
   "name": "@EDUCAlliance/component-library",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "description": "Vue 3 component library made for EDUC Alliance applications.",
   "type": "module",
   "main": "./dist/educ-component-library.cjs.js",
